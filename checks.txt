@@ -1,0 +1,19 @@
+150 three-input Weyl transport identities, maximum error below 2e-13
+90 interpolated logarithmic mean identities
+54 thermal entropy pairings on 58 levels, maximum error below 2e-11
+100 maximum determinant exponents against the layer formula
+12 determinant checks for three canonical one-mode marginals
+12 near-identity covariance increments, maximum moment error below 1e-12
+9 correlated hybrid Gaussian families, offset error below 1e-6 at t=10000
+b=   5 ordinary=0.33333333333 quadratic=0.41666666667 finite=0.41666516476
+b=   8 ordinary=0.22222222222 quadratic=0.44444444444 finite=0.44444420184
+b=  10 ordinary=0.18181818182 quadratic=0.45454545455 finite=0.45454573096
+b= 100 ordinary=0.01980198020 quadratic=0.49504950495 finite=0.49505165396
+b=1000 ordinary=0.00199800200 quadratic=0.49950049950 finite=0.49950225384
+100 independent networks, 2100 resolvent tests, max Gibbs error 4e-15
+m=0.5 normalized resolvent coefficient=0.077328134, limiting quadratic form=0.120155131
+m=0.1 normalized resolvent coefficient=0.084693139, limiting quadratic form=0.120155131
+m=0.01 normalized resolvent coefficient=0.095512376, limiting quadratic form=0.120155131
+m=1e-10 normalized resolvent coefficient=0.114855875, limiting quadratic form=0.120155131
+m=1e-30 normalized resolvent coefficient=0.118388713, limiting quadratic form=0.120155131
+All checks passed.

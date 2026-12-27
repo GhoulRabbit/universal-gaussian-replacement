@@ -1,0 +1,3029 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,needspace,fontspec,unicode-math,microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{{\mathbb R}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Tr}{Tr}
+\numberwithin{equation}{section}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bbE}{\mathbb E}
+\newcommand{\Id}{\mathsf{Id}}
+\newcommand{\op}{\mathrm{op}}
+\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\re}{\operatorname{Re}}
+\DeclareMathOperator{\Ran}{ran}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\hypersetup{pdftitle={Universal Gaussian replacement and quantum Brascamp--Lieb inequalities},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{18bp}{22bp}\selectfont\bfseries
+Universal Gaussian replacement\\and quantum Brascamp--Lieb inequalities\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 27 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+Every finite-energy bosonic state has a Gaussian replacement with the
+same entropy and no larger covariance that never increases output
+entropy under any Gaussian channel or measurement. The assignment
+can be Borel, multiplicative on products and equivariant under
+Gaussian unitaries. We answer Walter's question on symplectic
+marginals without dimension balance. The optimal Brascamp--Lieb
+constant is Gaussian, and pairs of expanding and squeezed subspaces
+characterize its finiteness. We also determine the classical capacity
+of compact compound families of Gaussian channels. The proof uses
+sharp relative entropy comparisons for independent inputs, with
+distinct matrix criteria in the presence and absence of quantum
+memory. The replacement theorem extends to hybrid systems.
+
+\section{Gaussian replacement}\label{s:first}
+
+A beam splitter, an amplifier and a position measurement can act
+on the same input in separate experiments. A state minimizing one
+output entropy may be a poor choice for another. We give a common
+comparison state that can be chosen before any of the experiments.
+
+Write $S$ for von Neumann entropy and $V_\rho$ for the centered
+covariance of finitely many bosonic modes. Finite energy means finite
+second moments. At an output of $\Phi$, use $S_\Phi=S$ for a quantum
+system and differential entropy for real data, omitting deterministic
+coordinates. All logarithms are natural.
+
+\begin{theorem}[Universal Gaussian replacement]\label{t:universal}
+One can assign to every finite-energy state $\rho$ a Gaussian state
+$\Gamma(\rho)$ with the same first moments and
+\begin{equation}\label{e:replacement}
+      S(\Gamma(\rho))=S(\rho),\qquad V_{\Gamma(\rho)}\preceq V_\rho .
+\end{equation}
+For every finite list of such states, allowing repetition, and
+every Gaussian channel or measurement $\Phi$ on their product,
+\begin{equation}\label{e:common}
+  S_\Phi\!\left(\Phi\!\left(\bigotimes_i\Gamma(\rho_i)\right)\right)
+  \le S_\Phi\!\left(\Phi\!\left(\bigotimes_i\rho_i\right)\right).
+\end{equation}
+The assignment fixes every Gaussian state.
+\end{theorem}
+
+In particular, a pure state has a single pure Gaussian replacement
+which works for every symplectic subsystem.
+Theorem~\ref{t:equivariance} gives a Borel choice that commutes with
+Gaussian unitaries and preserves products. An ensemble version,
+Lemma~\ref{lem:family}, uses a single Gaussian in place of a whole
+random family and compares average entropies.
+
+The direction of the covariance inequality in \eqref{e:replacement}
+is important. At equal covariance a Gaussian maximizes entropy.
+Here we keep entropy fixed and have the freedom to decrease covariance.
+The theorem allows upper bounds on any collection of directional
+variances, including matrix constraints $V_{\rho_i}\preceq W_i$.
+It also allows arbitrary entanglement among the modes of each
+$\rho_i$. Independence refers to the division into the input
+states in \eqref{e:common}.
+
+For a concrete consequence, fix the energy available to a sender.
+Each member of a family of possible channels may favor a different
+input. Nevertheless any code using entanglement across transmissions
+is bounded, simultaneously for the whole family, by the information
+of one pure Gaussian ensemble used independently. We obtain the exact
+capacity in Theorem~\ref{t:compound}. Theorem~\ref{t:hybrid} extends
+the common comparison to operations which retain quantum systems
+alongside real measurement outcomes.
+
+\section{Unbalanced quantum Brascamp--Lieb inequalities}
+\label{s:opening}
+
+A system of $d$ bosonic modes admits many decompositions into subsystems. Apply a real symplectic change of coordinates and retain $e$ modes. Write $\rho_B$ for the resulting state, where $B$ consists of the $2e$ retained rows of the change of coordinates.
+For finitely many such maps $B_j$ and numbers $c_j>0$, when does
+\begin{equation}\label{e:basic}
+             \sum_j c_j S(\rho_{B_j})\ \ge\ S(\rho)+C
+\end{equation}
+hold with a finite constant $C$, and what is the best constant?
+Walter posed the question in this form in his ICMP lecture \cite[slide 11]{Walter}.
+De Palma and Trevisan \cite[Theorem~1]{DPT} determined the constant under the balance condition
+\begin{equation}\label{e:balance}
+                         \sum_j c_j e_j=d .
+\end{equation}
+In their setting one can even condition on a common quantum memory. We first address \eqref{e:basic} without memory, for arbitrary positive weights.
+
+Write $J$ for the standard complex structure in the real quadrature coordinates. Thus $J^T=-J$, $J^2=-I$ and $B_j J B_j^T=J_j$ is the corresponding matrix on the $j$th output. For a subspace $L$ put
+\[
+               F_j(L)=\{w:B_j^T w\in L\}.
+\]
+
+\begin{theorem}\label{t:opening}
+The optimal constant in \eqref{e:basic} is the infimum over centered Gaussian states.
+It is finite exactly when every pair of real subspaces
+\begin{equation}\label{e:pair}
+                   JL\ \subseteq\ U\ \subseteq\ L^\perp
+\end{equation}
+satisfies
+\begin{equation}\label{e:basicrank}
+      \sum_j c_j\big(\dim B_j U-\dim F_j(L)\big)
+                        \ \ge\ \dim U-\dim L .
+\end{equation}
+If all the tests other than $U=L=0$ are strict, a Gaussian state attains the optimal constant. No moment assumption is needed in the inequality. With finite $C$, finiteness of all the output entropies implies finiteness of the input entropy.
+\end{theorem}
+
+The case $L=0$ is the usual dimension test. Under \eqref{e:balance} this test alone suffices. Indeed
+\[
+       \dim F_j(L)=2e_j-\dim B_j L^\perp .
+\]
+Use the dimension test first on $U$ and then on $L^\perp$. The condition at $U=\R^{2d}$ also shows why a smaller weighted output dimension always gives infimum $-\infty$.
+
+\subsection{Three one-mode marginals of two modes}\label{s:example}
+Above balance, even injectivity of the stacked map at unit weights can be misleading. From two modes retain the following pairs, in three separate experiments.
+\[
+       (Q_1,P_1),\qquad(Q_1,P_1+Q_2),\qquad(Q_1,P_1+P_2).
+\]
+Each pair is canonical. Together the three maps have rank four. Thus the sum of the three image dimensions of any subspace is at least its dimension.
+Nevertheless the sum of the three entropies can stay bounded as $S(\rho)$ tends to infinity.
+
+To see this, use independent centered Gaussian states with covariances
+\[
+       \tfrac12\diag(t^{-1},t),\qquad
+       \tfrac12\diag(t,t),\qquad t\ge1 .
+\]
+The output determinants are $1/4,1/2,1/2$, whereas the second mode has entropy tending to infinity. Here $L$ is the $Q_1$ axis and $U=L^\perp$. Each image of $U$ has dimension one and each $F_j(L)$ has dimension one, giving $0$ on the left of \eqref{e:basicrank} and $2$ on the right.
+Squeezing the common coordinate hides the entropy of the second mode from all three marginal estimates. Theorem~\ref{t:opening} says that tests of this type, including $L=0$, detect every divergence.
+
+\subsection{Conditioning on a common memory}
+
+In the conditional version of \eqref{e:basic}, replace $S(\rho)$ by
+$S(A|M)$ and $S(\rho_{B_j})$ by $S(B_j|M)$ for an arbitrary quantum
+memory $M$. In the finite-energy setting of \cite{DPT}, with finite
+memory entropy, balance is then necessary. Taking the input covariance
+$tI$ and a trivial memory rules out $\sum_j c_j e_j<d$. For the other
+direction purify the same Gaussian input into $M$. Complete each $B_j$
+to a symplectic matrix, and denote its complementary system by $D_j$.
+Purity gives
+\[
+  S(A|M)=-S(A),\qquad S(B_j|M)=S(D_j)-S(A).
+\]
+As $t\to\infty$, $S(A)=d\log t+O(1)$ and
+$S(D_j)=(d-e_j)\log t+O(1)$, since the covariance on $D_j$ is
+$t$ times a fixed positive matrix. Thus $\sum_j c_j e_j>d$ is
+impossible as well. Under balance \cite[Theorem~1]{DPT} gives
+the classical constant with or without memory. The same balance argument includes noiseless commuting
+quadrature measurements. Count a real outcome of dimension $r$ as
+$r/2$ modes. After an invertible change of its coordinates and a
+passive input transformation the measurement reads $r$ positions.
+Indeed the orthonormalized rows span an isotropic space and extend,
+together with their conjugate vectors, to an orthonormal symplectic
+basis. At covariance $tI$ its entropy is $(r/2)\log t+O(1)$.
+Purify the modes separately. Measuring these positions leaves their
+$r$ partners pure, reducing the memory entropy by $r\log t+O(1)$
+and giving conditional entropy $-(r/2)\log t+O(1)$.
+
+A different question arises for comparisons to \emph{fixed}
+Gaussian references.
+Section~\ref{s:memory} determines exactly how the matrix criterion
+for such comparisons changes when quantum memories are retained.
+
+\subsection{Earlier inequalities and proof strategy}
+
+Anantharam, Jog and Nair \cite[Theorems~3 and 4]{AJN} established
+Gaussian extremality and a dimension criterion for linear images of
+independent classical vectors. In the quantum problem the constraint
+$V+iJ/2\succeq0$ allows expansion paired with squeezing. It is this
+pairing that leads to the second subspace in \eqref{e:pair}.
+For geometric quantum data Berta, Sutter and Walter
+\cite[Proposition~3.4]{BST} proved the entropy and exponential
+inequalities with moment assumptions. We treat both forms without
+these assumptions in Sections~\ref{s:filter} and~\ref{s:analytic}.
+
+At a beam splitter, the sharp entropy bound at prescribed input
+entropies is the entropy photon-number inequality proved for finite
+energy by OpenAI \cite{OpenAI} and extended by Shunia \cite{Shunia}.
+Li \cite{Li} obtains both the beam splitter and amplifier bounds
+through sharp Young inequalities. For two conjugate measurements see
+\cite{Position}. Our argument uses the four-weight interpolation
+theorem of \cite{OpenAI} and develops the variational approach of
+Gao and Adesso \cite[Proposition~2 and Appendix~C]{GA}. They prove
+a relative entropy bound for one joint input and a Gaussian unitary
+followed by a partial trace, under a strictly positive quadratic
+condition. Their Theorem~6 determines the energy-constrained classical
+capacity of a single Gaussian channel. Their subsequent work
+\cite[Corollary~2]{GA2} establishes Gaussian minimum output
+R\'enyi entropy at every order from one to infinity for one Gaussian
+channel without input constraints.
+
+Here the central comparison involves independent inputs and a
+weighted sum over arbitrary Gaussian channels. The separate outputs
+need not admit a joint realization. Fix one input. Varying just this
+factor at a minimum tests \emph{all} outputs with their assigned
+weights and gives a direct-sum bound for a logarithmic mean. Fix an
+output instead. The projections of a centered observable onto different
+input factors are orthogonal in a product state. This gives a variance
+bound in the opposite summation order. Interpolation combines these
+bounds into a strict comparison for thermal dissipation.
+A spectral estimate for additive noise keeps the thermal evolution
+exact throughout the regularization.
+
+We use the strict support estimate of Lemma~\ref{lem:strict}
+to prove Theorem~\ref{t:universal}. Maximizing a minimum over
+a simplex of weights forces each individual excess to be nonpositive.
+The same mechanism gives the compound capacity formula
+in Section~\ref{s:compound}. For the finiteness test in
+Section~\ref{s:rank}, we decompose the logarithms of the covariance
+eigenvalues into positive and negative levels and track the ranks
+on every level.
+
+\section{Gaussian data and a sharp relative entropy comparison}
+\label{s:notation}
+
+\subsection{States and channels}
+
+We use $R=(Q_1,P_1,\ldots,Q_d,P_d)^T$ on $L^2(\R^d)$, with
+$[R_a,R_b]=\mathrm i J_{ab}$ and $J$ the direct sum of
+$\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$.
+Write $a_k=(Q_k+\mathrm iP_k)/\sqrt2$,
+$N=\sum_k a_k^\dagger a_k$ and $L=I+N$. We use $\Tr$ for the
+operator trace and $\tr$ for the ordinary matrix trace.
+The first moment is $\mu=\Tr\rho R$. We use the symmetrized
+second moment $M_{ab}=\Tr\rho(R_aR_b+R_bR_a)/2$ and
+$V_\rho=M-\mu\mu^T$, with products interpreted as forms.
+Displacement by $x$ is implemented by
+$W(x)=\exp(-\mathrm i x^T J R)$, so $W(x)^*RW(x)=R+x$.
+
+Recall the finite-mode Gaussian formulas \cite{Serafini,Caruso}.
+The characteristic function of a centered Gaussian state of
+covariance $V$ is $\Tr\rho\exp(\mathrm i z^T R)=\exp(-z^T Vz/2)$.
+A real symmetric $V$ is a physical covariance exactly when
+$V+\mathrm i J/2\succeq0$. It is then positive definite. In
+Williamson coordinates it has blocks $(n_a+1/2)I_2$, $n_a\ge0$,
+and the corresponding Gaussian is a product of thermal states.
+Its entropy and the one-mode thermal law are given by
+\[
+ s(V)=\sum_a g(n_a),\qquad
+ g(n)=(n+1)\log(n+1)-n\log n,\qquad
+ p_k(n)=\frac{n^k}{(n+1)^{k+1}},
+\]
+with $0\log0=0$ and the vacuum at $n=0$. Faithfulness means
+$n_a>0$ for all $a$. In that case the Gibbs matrix $\beta_V$ is
+defined by $-\log\sigma=\tfrac12 R^T\beta_V R+\mathrm{const}$
+for the centered Gaussian $\sigma$. Its blocks in the same
+coordinates are $h_a I_2$, $h_a=\log(1+1/n_a)$, and it transforms
+as a quadratic form. Continuity on faithful covariances follows
+also by taking convergent subsequences of Williamson frames locally.
+The frames and their inverses are locally bounded, by the covariance
+decomposition and the symplectic inverse formula.
+
+There are finitely many input systems $A_i$ of $d_i\ge1$ modes.
+The list of output experiments is finite unless specified otherwise.
+Write $J_{\rm in}=\bigoplus_i J_i$. For each output $j$ we have a
+real matrix $K_j=(K_{j1}\ \cdots\ K_{jk})$ and real symmetric
+noise $Y_j$ on $m_j$ real coordinates. Here $k$ is the number of
+inputs. For a quantum output $m_j$ is twice the mode count and
+$J'_j$ is its commutator matrix. For a classical output $J'_j=0$.
+The operation $\Phi_j$ acts on characteristic functions by
+\begin{equation}\label{e:characteristic}
+    \chi_{\Phi_j\rho}(z)=
+        \chi_\rho(K_j^T z)e^{-z^TY_jz/2},\qquad
+    Y_j+\tfrac{\mathrm i}2(J'_j-K_jJ_{\rm in}K_j^T)\succeq0.
+\end{equation}
+Output translations can always be suppressed. A covariance $V$
+is sent to $K_j V K_j^T+Y_j$. In particular, for product states
+the output covariance is
+\begin{equation}\label{e:covariance}
+        \sum_i K_{ji}V_{\rho_i} K_{ji}^T+Y_j .
+\end{equation}
+For classical outputs we work on coordinates satisfying
+$\ker Y_j\cap\ker K_j^T=\{0\}$, omitting deterministic directions.
+Every input state gives an absolutely continuous law. Indeed
+a faithful thermal input gives a nondegenerate Gaussian law.
+A Lebesgue null set has a positive measurement effect of zero
+expectation in this faithful state, hence zero effect.
+
+A quantum output admits a dilation by finitely many vacuum modes
+followed by a symplectic transformation and a partial trace. To see
+this directly, factor the positive matrix in \eqref{e:characteristic}
+as $ZZ^\dagger$ and interlace the real and imaginary columns with
+the appropriate sign to obtain a real $B$ with
+\[
+          BB^T/2=Y_j,\qquad BJ_E B^T=J'_j-K_jJ_{\rm in}K_j^T .
+\]
+For each column $x+\mathrm i y$ of $Z$, take the pair
+$\sqrt2(x,-y)$. The rows of $(K_j\ B)$ are canonical and extend
+to a symplectic basis. The vacuum characteristic function gives
+\eqref{e:characteristic}.
+
+\subsection{Entropy and energy}
+
+Write $S_j$ for the entropy appropriate to output $j$. On a real
+Gaussian law of covariance $W$ it is
+$\tfrac12\log\det(2\pi e W)$ and we put $\beta_W=W^{-1}$.
+Write $D$ for relative entropy, given by
+$\Tr\rho(\log\rho-\log\sigma)$ for states and
+$\int p\log(p/q)$ for densities whenever these expressions are
+defined, with the usual lower semicontinuous extensions. We use data
+processing, joint lower semicontinuity and the Gibbs variational
+inequality \cite{Holevo}. For a finite-energy
+state and a faithful centered Gaussian reference $\sigma$ of
+covariance $V$,
+\begin{equation}\label{e:gibbs}
+   D(\rho\Vert\sigma)=S(\sigma)-S(\rho)
+                    +\tfrac12\tr\beta_V(M_\rho-V).
+\end{equation}
+The same identity holds for a classical law with second moment $M_\rho$
+and finite divergence to a nondegenerate Gaussian. At any finite-energy
+input, each output has finite entropy. For quantum outputs use
+\[
+          S(\gamma)\le d\,g(\Tr N\gamma/d)
+\]
+on $d$ modes, by comparison to a product thermal state. For a classical
+output compare the input to a faithful thermal product, apply data
+processing, and use \eqref{e:gibbs} on the output. Both the absolute
+output entropies and their divergences from fixed faithful Gaussian
+references are bounded by a constant times one plus the input energy.
+
+We recall two consequences. First, a finite divergence from a faithful
+Gaussian reference forces finite energy. In the variational inequality
+use bounded truncations of $-\tfrac12\log\sigma$ and
+$\Tr\sqrt{\sigma}<\infty$. Second, the states of bounded energy are
+trace-norm compact and entropy is continuous on this set, also with
+a fixed finite-dimensional ancillary system. Indeed the number cutoff
+at $m$ misses mass $p\le E/(m+1)$ at energy $E$, which gives uniform
+trace-norm approximation by finite blocks. Pinching into the two
+blocks changes entropy by at most the binary entropy of $p$, by
+recording the block in a two-level system. The upper block contributes
+at most $p[d\,g(E/(pd))+\log d_0]$ with ancilla dimension $d_0$.
+This tends to zero uniformly. Compactness follows by approximation
+and lower semicontinuity of energy.
+
+\subsection{The matrix criterion}
+
+Take faithful centered Gaussian input references $\sigma_i$ and
+output references $\tau_j=\Phi_j(\bigotimes_i\sigma_i)$, assumed
+faithful at quantum outputs. Write $\beta_i,\beta'_j$ for their
+Gibbs matrices, and let $c_j,\lambda_i>0$.
+
+\begin{theorem}\label{t:contraction}
+For all centered finite-energy input states $\rho_i$ one has
+\begin{equation}\label{e:network}
+  \sum_j c_j D\!\left(\Phi_j\!\left(\bigotimes_i\rho_i\right)
+                           \Big\Vert\tau_j\right)
+         \le \sum_i\lambda_i D(\rho_i\Vert\sigma_i)
+\end{equation}
+if and only if
+\begin{equation}\label{e:block}
+       B_i:=\lambda_i\beta_i-\sum_j c_j K_{ji}^T\beta'_j K_{ji}
+                                      \succeq0\quad\text{for all }i .
+\end{equation}
+For inputs with unrestricted means the necessary and sufficient
+condition is
+\begin{equation}\label{e:full}
+       \bigoplus_i\lambda_i\beta_i-
+                       \sum_j c_j K_j^T\beta'_j K_j\succeq0 .
+\end{equation}
+\end{theorem}
+
+This criterion also holds for an arbitrary family of outputs if
+the matrix bounds are imposed on every finite subfamily. All
+divergences are nonnegative, so the sum in \eqref{e:network} is
+the supremum of its finite subsums. The same convention applies
+to the comparisons with memory in Section~\ref{s:memory}.
+Zero output weights may be omitted. If $\lambda_i=0$, the block
+bound forces $K_{ji}=0$ at every positive-weight output. Conversely
+a nonzero such gain violates the comparison by the displacement
+test below. A slot with all these gains zero can simply be omitted.
+We use strictly positive weights in the proofs.
+
+For a balanced beam splitter retaining the sum mode of two independent
+inputs, take the same thermal reference $\tau$ of positive temperature
+in both slots. For centered inputs \eqref{e:network} gives
+\[
+   D(\rho_{\rm out}\Vert\tau)
+          \le\tfrac12 D(\rho_1\Vert\tau)+\tfrac12 D(\rho_2\Vert\tau).
+\]
+Displacing the two references in the same direction violates this
+inequality. If a joint input were allowed, one could mix these two
+equal displacements with their simultaneous negatives. The resulting
+centered joint input violates the analogous half-weight bound on the
+joint divergence for sufficiently large displacements.
+
+\begin{proof}[Necessity and the reduction to strict quantum data]
+For \eqref{e:block} vary only input $i$, using the equal mixture
+of the reference displaced by $\pm tv$. The input and output
+entropy increments lie between zero and $\log 2$, by the entropy
+bound for a binary mixture. Divide \eqref{e:network} by $t^2/2$ and
+let $t\to\infty$. Equation~\eqref{e:gibbs} gives $v^TB_i v\ge0$.
+For arbitrary means use displacements of the references to get
+\eqref{e:full}. Conversely \eqref{e:full} implies \eqref{e:block}
+and accounts exactly for the increments from arbitrary means in
+\eqref{e:gibbs}. It suffices to treat centered inputs.
+
+Increase all $\lambda_i$ slightly to make \eqref{e:block} strict.
+A classical output $Y$ can be encoded by displacing the positions
+of vacuum modes by $tY$, giving a Gaussian quantum channel with
+faithful reference output. Indeed its reference covariance has
+position block $t^2 W+I/2$ and momentum block $I/2$, with $W>0$
+the reference law covariance. Measuring the positions and dividing
+by $t$ returns $Y+G_t$ with independent Gaussian noise of covariance
+$I/(2t^2)$. Data processing bounds the encoded divergence between
+the original divergence and that for the smoothed laws. These
+converge to the same value by lower semicontinuity. Applied to
+displacements of the reference, this also gives convergence of
+the corresponding pulled-back Gibbs matrices by polarization.
+Thus for large $t$ the strict block inequalities persist.
+
+Finally add sufficiently small isotropic Gaussian displacement noise
+to all quantum outputs, updating the references. Both
+\eqref{e:block} and the positivity in \eqref{e:characteristic}
+are now strict. The noisy outputs converge in trace norm as the
+added noise tends to zero. Apply lower semicontinuity, then undo
+the encoding in the limit just proved and decrease the weights to
+their original values.
+\end{proof}
+
+\section{A variational minimum and its second variation}
+\label{s:min}
+
+For the rest of the proof of Theorem~\ref{t:contraction} we use
+strict quantum data as above and choose Williamson coordinates
+independently at all input and output references. Strict positivity
+in \eqref{e:characteristic} allows us to factor off positive isotropic
+displacement noise also in these coordinates.
+
+\subsection{A bound for the output logarithm}
+
+A lower bound on the spectrum near zero is needed when we vary
+one input and keep all the outputs. It suffices to control a small
+power of the noisy state. Write $\gamma_v$ for the Gaussian law
+of covariance $vI$ and set
+\[
+       A_v=\int W(x)\omega W(x)^*\,\gamma_v(\dd x)
+\]
+for an arbitrary state $\omega$ on finitely many modes.
+
+\begin{lemma}\label{lem:log}
+For $v>0$ the state $A_v$ is faithful and
+$0\le-\log A_v\le C(I+N)$ as forms, for a constant depending
+on $v$ and $\omega$.
+\end{lemma}
+
+\begin{proof}
+Choose $b>\max(v,1)$. Noise of covariance $I$ is coherent-state
+measurement followed by preparation of the measured coherent state.
+Indeed the vacuum measurement seed and the prepared vacuum each
+supply a factor $e^{-|z|^2/4}$ in the characteristic function.
+Consequently $A_b$ is a mixture of coherent states whose mixing
+density is a probability law convolved with $\gamma_{b-1}$.
+Keeping the mass of a fixed ball gives a lower bound
+$c e^{-C|x|^2}$ for this density. A centered isotropic Gaussian mixture of
+coherent states is thermal, as follows again by characteristic
+functions. Hence $B=A_b\ge c_1 e^{-c_2N}$.
+
+Let $A=A_v$. For $r>1$ sufficiently close to one,
+$\dd\gamma_b/\dd\gamma_v\in L^r(\gamma_v)$. The integrand of each
+unit-vector expectation lies between zero and one. H\"older's
+inequality gives, with $\theta=1-1/r$,
+\[
+          \langle u,Bu\rangle\le C\langle u,Au\rangle^\theta .
+\]
+In particular $A$ is injective. For $P_t=\mathbf 1_{[0,t]}(A)$,
+\[
+       \|B^{1/2}P_t B^{1/2}\|=\|P_t B P_t\|\le Ct^\theta .
+\]
+Take $0<q<\theta$. Integrating against $qt^{-q-1}\dd t$ on $(0,1)$
+and adding $B$ proves that $A^{-q/2}B^{1/2}$ is bounded, by spectral
+calculus. Thus $B^{1/2}=A^{q/2}T$ with bounded $T$, and
+$c_1e^{-c_2N}\le B\le\|T\|^2 A^q$.
+Apply operator monotonicity of the logarithm, adding a positive
+scalar to both sides before taking the decreasing limit.
+\end{proof}
+
+\subsection{A regularized minimum}
+
+Write $\omega_j=\Phi_j(\bigotimes_i\rho_i)$, $V_i^0=V_{\sigma_i}$
+and $M_i=M_{\rho_i}$. For $\zeta>0$ minimize
+\begin{align}
+   \mathcal J_\zeta(\rho)
+    ={}&\sum_j c_j\big(S(\omega_j)-S(\tau_j)\big)
+        -\sum_i\lambda_i\big(S(\rho_i)-S(\sigma_i)\big)
+        \notag\\
+      &+\frac12\sum_i\tr B_i(M_i-V_i^0)
+             +\zeta\sum_i\Tr\rho_i L_i^4
+           \label{e:functional}
+\end{align}
+over product inputs of finite fourth number moments, with arbitrary
+means. At centered inputs the first three sums are precisely the
+right side of \eqref{e:network} minus the left, by
+\eqref{e:gibbs} and \eqref{e:covariance}. The uncentered second
+moment in \eqref{e:functional} gives a positive cost for each mean.
+
+Suppose a centered input violates the desired bound. Normalized number
+cutoffs converge in trace norm and in the second moments, by Hilbert--Schmidt convergence of
+$L^{1/2}P_m\sqrt{\rho}$ to $L^{1/2}\sqrt{\rho}$ for the cutoffs $P_m$.
+Input and output entropies converge by the energy bound.
+Thus a fixed finite cutoff yields a value below $-a$ for some $a>0$
+and all sufficiently small $\zeta$. The cutoff need not be centered.
+Since $B_i>0$ and $g(x)=O(1+\log(1+x))$, the corresponding sublevel
+sets have uniformly bounded energy independently of $\zeta$.
+For each fixed $\zeta$ they have bounded fourth moments. Compactness,
+entropy continuity and lower semicontinuity of the positive terms
+give a minimum. Until the last step all states $\rho_i,\omega_j$
+refer to such a minimizer.
+
+\subsection{Gibbs equations}
+
+Let $T_{ji}$ be the channel from input $i$ to output $j$ obtained
+by inserting the other minimizing states. Write
+$H'_j=-\log\omega_j$. Lemma~\ref{lem:log} gives $H'_j\le CL'_j$,
+where a prime denotes an output quantity. In particular
+$T_{ji}^*H'_j\le C_iL_i$ as forms, by the second-moment formula.
+The pullback of a positive observable is defined by increasing
+bounded spectral truncations.
+
+When varying factor $i$ alone, replace each output entropy
+$S(T_{ji}\nu)$ by its upper bound $\Tr (T_{ji}\nu)H'_j$.
+This leaves equality at $\rho_i$. Consequently $\rho_i$ minimizes
+the resulting upper bound. Up to a constant it is
+$\Tr\nu A_i-\lambda_i S(\nu)$ with
+\begin{equation}\label{e:ham}
+     A_i=\sum_j c_j T_{ji}^*H'_j+
+                 \tfrac12 R_i^T B_i R_i+\zeta L_i^4 .
+\end{equation}
+The following details of the Gibbs argument follow
+\cite[Lemma~7]{GA}. On one input suppress the index and write
+$A=\zeta L^4+L^{1/2}TL^{1/2}$ with $T$ bounded positive.
+The form domain is $\mathcal D(L^2)$ and the form is closed
+by equivalence of the form norms. It has compact resolvent, and
+the min--max principle gives $\Tr e^{-bA}<\infty$ for every $b>0$.
+For a normalized eigenvector $v$ at eigenvalue $u$, testing the form
+equation on number vectors gives
+\[
+    \zeta L^{7/2}v=u L^{-1/2}v-TL^{1/2}v .
+\]
+The right side has norm at most $u+\|T\|(u/\zeta)^{1/8}$,
+so $v$ belongs to $\mathcal D(L^{7/2})$ and the Gibbs state has
+finite seventh number moment. It is admissible and is the unique
+minimizer by the relative entropy identity. We obtain faithful
+states satisfying
+\begin{equation}\label{e:stationary}
+       \lambda_i H_i^{\rm in}=A_i+\mathrm{const},\qquad
+       H_i^{\rm in}=-\log\rho_i\le C_i L_i^4 .
+\end{equation}
+The constants in the moment and logarithm bounds may depend on
+$\zeta$.
+
+The output states have finite seventh number moments as well.
+Indeed in a vacuum dilation each output ladder is a fixed linear
+combination of input and vacuum ladders. A word of length $b$ in
+the latter, multiplied on the right by $(I+N_{\rm tot})^{-b/2}$,
+is bounded by the number-basis shift formula. The square of the
+norm of each such word for $b\le7$ is therefore controlled by
+the seventh moment. Expanding powers of output number operators
+in normally ordered products proves the assertion. These arguments
+extend from finite number support by approximation.
+
+\subsection{A single variation and several outputs}
+
+For a faithful state $\gamma$ with eigenvalues $p_l$ use its
+eigenbasis and put
+\[
+ \ell(x,y)=\frac{x-y}{\log x-\log y},\qquad
+ \ell(x,x)=x,\qquad
+ \|Z\|_{\ell,\gamma}^2=\sum_{l,k}\ell(p_l,p_k)|Z_{lk}|^2 .
+\]
+We use $\ell^{-1}$ on a norm to denote reciprocal entry weights.
+The arithmetic norm has weights $(p_l+p_k)/2$ and dominates the
+logarithmic norm. A centered test satisfies $\Tr\gamma Z=0$.
+
+\begin{lemma}\label{lem:hessian}
+For each $i$ and bounded tests $Z_j$ centered at $\omega_j$,
+\begin{equation}\label{e:hessian}
+     \left\|\sum_j\sqrt{c_j}\,T_{ji}^*Z_j\right\|_{\ell,\rho_i}^2
+                  \le\lambda_i\sum_j\|Z_j\|_{\ell,\omega_j}^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Changing only input $i$ to a state $\nu$ with finite fourth number
+moment changes \eqref{e:functional} by exactly
+\[
+         \lambda_i D(\nu\Vert\rho_i)
+                   -\sum_j c_j D(T_{ji}\nu\Vert\omega_j)\ge0 .
+\]
+This follows by expanding and using \eqref{e:stationary}.
+Take $\nu=\rho_i+tX$ with $X$ traceless Hermitian on a finite
+eigenblock. Both signs of small $t$ are admissible by the Gibbs
+regularity above. The coefficient of $t^2$ in the input divergence
+is $\tfrac12\|X\|_{\ell^{-1},\rho_i}^2$, by the divided difference
+of $\log$. For the output terms take Hermitian tests supported
+on finite eigenblocks and centered by subtracting scalar identities.
+Use each $t Z_j/\sqrt{c_j}$ in the Gibbs variational lower bound
+for the divergence. The log partition function has quadratic
+coefficient $\|Z_j\|_{\ell,\omega_j}^2/(2c_j)$ by differentiation
+of the matrix exponential on the finite block. Outside it the
+test is scalar. Writing $U=\sum_j\sqrt{c_j}\,T_{ji}^*Z_j$, we obtain
+\[
+  2\Tr XU-\lambda_i\|X\|_{\ell^{-1},\rho_i}^2
+                     \le\sum_j\|Z_j\|_{\ell,\omega_j}^2 .
+\]
+The optimal unrestricted $X$ has entries
+$\ell(p_l,p_k)U_{lk}/\lambda_i$ and is traceless since $U$ is
+centered. Finite cutoffs approximate it in reciprocal norm, and
+correcting one diagonal entry preserves the trace constraint
+because the diagonal sum is continuous in this norm. This proves
+\eqref{e:hessian} for these tests. Complexification follows by
+separating Hermitian and skew-Hermitian parts. Finally the centered
+finite cutoffs converge in arithmetic norm, as do the pullbacks by
+the Schwarz inequality for unital completely positive maps.
+\end{proof}
+
+\section{The two summation orders}\label{s:four}
+
+\subsection{Thermal coordinates}
+
+On every system use the column
+$r=(a_1,\ldots,a_d,a_1^\dagger,\ldots,a_d^\dagger)^T$.
+Write $r=UR$ for this unitary change of coordinates. Put
+$\mathsf S=\diag(I,-I)$ and use
+\[
+  h=\diag(h_1,\ldots,h_d,h_1,\ldots,h_d),\qquad
+  D^+=\diag(n,n+1),\qquad D^-=\diag(n+1,n)
+\]
+with $n$ the vector of occupations of the reference. Thus
+$D^\pm=U(V\mp\mathrm iJ/2)U^\dagger$ for the reference covariance
+$V$. At output $j$ write $E_j^\pm$ and $h'_j$ in place of $D^\pm$
+and $h$. The complex gains $C_{ji}=U'_j K_{ji}U_i^\dagger$
+satisfy $r'_j=\sum_i C_{ji}r_i+C_{jE}r_E$ in a vacuum dilation.
+The strict hypotheses give one number $0<\kappa<1$ such that
+\begin{align}
+  \sum_j c_j C_{ji}^\dagger h'_j C_{ji}
+                       &\preceq\kappa\lambda_i h_i ,
+               \label{e:inputstrict}\\
+  \sum_i C_{ji}D_i^\pm C_{ji}^\dagger
+                       &\preceq\kappa E_j^\pm .
+               \label{e:outputstrict}
+\end{align}
+The first assertion is \eqref{e:block} in these coordinates. For
+the second, subtract the sum on the left from $E_j^\pm$ and use
+\eqref{e:covariance}. The difference is the conjugate by $U'_j$
+of the positive matrix in \eqref{e:characteristic} or of its
+complex conjugate.
+
+For vectors $Z_j$ of centered output tests, one per ladder
+component, define
+\begin{equation}\label{e:linear}
+      (\mathcal L Z)_i=\sum_j\sqrt{c_j/\lambda_i}\,
+                            C_{ji}^\dagger T_{ji}^* Z_j .
+\end{equation}
+We compare entry weights on the two sides of this map. At either
+end let $a$ index a ladder component, $h_a$ its doubled thermal
+parameter, $d_a^\pm$ its diagonal entries in $D^\pm$ or $E^\pm$,
+and $p_l$ the eigenvalues of the \emph{current} state $\rho_i$ or
+$\omega_j$. A weight $w_{a,lk}$ assigns squared norm
+$\sum_{a,l,k}w_{a,lk}|(Z_a)_{lk}|^2$, summed also over the
+systems on the given side. Say that a weight satisfies comparison
+when
+\[
+                 \|\mathcal L Z\|_w^2\le\kappa\|Z\|_w^2 .
+\]
+
+\begin{lemma}\label{lem:four}
+Comparison holds for the four weights
+\begin{equation}\label{e:four}
+ \frac{p_l}{h_a},\qquad \frac{p_k}{h_a},\qquad
+ d_a^+\ell(p_l,p_k),\qquad d_a^-\ell(p_l,p_k).
+\end{equation}
+So does the weight
+\begin{equation}\label{e:M}
+                  M_{a,lk}=\ell(d_a^+p_l,d_a^-p_k).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $\|Z\|_{\gamma,R}^2=\Tr\gamma Z^\dagger Z$ and
+$\|Z\|_{\gamma,L}^2=\Tr\gamma ZZ^\dagger$. These have weights
+$p_k,p_l$ respectively. The elementary estimate at fixed $j$ is
+\begin{equation}\label{e:bessel}
+ \sum_i\|T_{ji}^*Z\|_{\rho_i,\nu}^2
+           \le\|Z\|_{\omega_j,\nu}^2,\qquad \nu=L,R ,
+                    \qquad\Tr\omega_j Z=0 .
+\end{equation}
+Indeed in the right state norm for the product $\bigotimes_i\rho_i$,
+the subspaces of centered tests acting on distinct factors are
+orthogonal. The inner product of $\Phi_j^*Z$ with a test on $i$
+is that of $T_{ji}^*Z$ with that test. Thus \eqref{e:bessel}
+follows by Bessel's inequality and Schwarz for $\Phi_j^*$. Taking
+adjoints gives the other norm.
+
+For either of the first two weights first sum the output components
+at fixed $i$. By \eqref{e:inputstrict} the row with blocks
+\[
+   \sqrt{c_j/\lambda_i}\,h_i^{-1/2}C_{ji}^\dagger(h'_j)^{1/2}
+\]
+has squared operator norm at most $\kappa$. Tensor with the
+corresponding state norm at input $i$ and sum over $i$. This gives
+\[
+  \sum_{i,a}\frac{\|(\mathcal L Z)_{ia}\|_{\rho_i,\nu}^2}{h_{ia}}
+    \le\kappa\sum_{j,b}\frac1{h'_{jb}}
+                   \sum_i\|T_{ji}^*Z_{jb}\|_{\rho_i,\nu}^2 .
+\]
+Equation~\eqref{e:bessel} proves comparison.
+
+For the other two weights apply \eqref{e:hessian} for each $i,a$
+to the tests $(C_{ji}^\dagger Z_j)_a$. Multiply by
+$d_{ia}^\pm/\lambda_i$ and sum. Now the sum over $i$ is inside
+the matrix weight at fixed $j$. If $z_{j,lk}$ collects the
+components $(Z_{jb})_{lk}$ and $p'_{jl}$ are the output eigenvalues,
+the bound is
+\[
+  \sum_{j,l,k}\ell(p'_{jl},p'_{jk}) z_{j,lk}^\dagger
+       \left(\sum_i C_{ji}D_i^\pm C_{ji}^\dagger\right) z_{j,lk}.
+\]
+Equation~\eqref{e:outputstrict} proves comparison in this order.
+
+To pass to \eqref{e:M}, use the four-weight interpolation theorem
+of \cite[Theorem~3.1]{OpenAI} for $\kappa^{-1/2}\mathcal L$.
+Absorb the positive measure $\ell(p_l,p_k)$ into the coordinates
+at each end. Set
+\[
+  m=h_a^{-1},\quad x=\tfrac12\log(p_l/p_k),\quad
+  y=\tfrac12\log(d_a^+/d_a^-),\quad
+  f(u)=u/\sinh u,\quad f(0)=1.
+\]
+Since $\ell(d_a^+,d_a^-)=m$, the four weights relative to this
+measure are $m f(x)e^{\pm x}$ and $m f(y)e^{\pm y}$. The theorem
+gives comparison for $m f(x)f(y)/f(x+y)$, which restores exactly
+\eqref{e:M} upon multiplication by the measure.
+
+For clarity, take as source tests finite eigenblocks centered by
+subtracting scalar identities, separately in each component.
+They have only finitely many parameter values $(m,x,y)$, since
+the entire diagonal has $x=0$. Multiplication by any function
+of the parameters preserves this test space, including the
+centering constraint. These are the source hypotheses in the
+cited theorem. Output and input eigenvalue lists are countable.
+For general bounded tests use centered cutoffs in arithmetic
+norm. Their images converge in arithmetic norm by Schwarz, and
+this norm controls the $M$ norm up to a finite thermal factor.
+\end{proof}
+
+\section{Dissipation and the vanishing penalty}\label{s:dissipation}
+
+\subsection{The defect of thermal balance}
+
+For a state $\gamma$ at one of the systems write $\langle X\rangle
+=\Tr\gamma X$ and $\widetilde r_a=r_a-\langle r_a\rangle$.
+Set $s_a=\mathsf S_{aa}$. For a bounded test $Z$ define
+\begin{equation}\label{e:defect}
+ q_a(Z)=\langle\widetilde r_a^\dagger Z\rangle
+                   +s_a d_a^+\langle[r_a^\dagger,Z]\rangle .
+\end{equation}
+Products with a ladder operator use the finite-energy pairing.
+For the annihilation component of one mode this reads
+\[
+ q^+(Z)=(n+1)\langle\widetilde a^\dagger Z\rangle
+                           -n\langle Z\widetilde a^\dagger\rangle .
+\]
+The creation component gives $q^-(Z)=\overline{q^+(Z^\dagger)}$.
+The tests need not be centered, since $q_a(I)=0$.
+The value of $q^+$ on the matrix unit $|l\rangle\langle k|$
+in the current eigenbasis is
+\[
+            \big((n+1)p_k-np_l\big)\overline{\widetilde a_{lk}} .
+\]
+Define $Q(\gamma)$ as the sum over modes of the squared dual $M$ norms
+of $q^+$. Both components together give $2Q(\gamma)$.
+
+These dual norms are finite at the minimizer. Indeed with
+$H=-\log\gamma\le C L^4$, the contribution of each entry is
+\begin{align}
+ \frac{\big((n+1)p_k-np_l\big)^2}{\ell(np_l,(n+1)p_k)}
+             |\widetilde a_{lk}|^2
+  &\le C_n(p_l+p_k)(1-\log p_l-\log p_k)
+                              |\widetilde a_{lk}|^2 .
+                 \label{e:defectbound}
+\end{align}
+For a cross term involving $p_k(-\log p_l)$ sum first over $l$,
+using
+$\langle\widetilde a v_k,H\widetilde a v_k\rangle
+ \le C\|L^2\widetilde a v_k\|^2\le C'\|L^{5/2}v_k\|^2$
+on eigenvectors $v_k$. A term with $p_k(-\log p_k)$ uses the
+product of the fourth and first moments of $L$ on $v_k$, bounded
+by its fifth moment by H\"older. Interchange the indices and take
+adjoints for the other terms. All sums are finite.
+The functionals in \eqref{e:defect} are also continuous in the
+arithmetic norm by Cauchy--Schwarz and finite energy. Approximation
+in that norm identifies the dual $M$ pairing with the stated
+expectations on bounded tests. In each component the $M$ weight
+of a diagonal entry is $p_l/h_a$. Hence subtracting the mean is
+orthogonal projection off the constants in this norm. The dual
+norm is unchanged on restriction to the centered tests.
+
+\subsection{Transport through a Gaussian dilation}
+
+The output and input functionals, with a prime for outputs, satisfy
+\begin{equation}\label{e:transfer}
+      q'_{jb}(Z)=\sum_{i,a}\overline{C_{ji,ba}}\,
+                                 q_{ia}(T_{ji}^*Z).
+\end{equation}
+We include the calculation because the complex conjugation and
+the two thermal weights are important for active Gaussian operations.
+
+Fix $j$ and include the vacuum environment as one more factor in
+the sums temporarily. Write $C_i=C_{ji}$ and let $w_i$ collect
+$\langle[r_{ia}^\dagger,T_{ji}^* Z]\rangle$.
+Write $w'$ for the analogous output column. On the test
+$Z=\exp(\mathrm i\eta^T r')$, where $\eta^T r'$ is a real linear
+combination of quadratures, the commutation relations give
+\[
+       w'=-\mathrm i\mathsf S'\eta\langle Z\rangle,\qquad
+       w_i=-\mathrm i\mathsf S_i C_i^T\eta\langle Z\rangle
+                  =\mathsf S_i C_i^T\mathsf S' w' .
+\]
+The expectation terms involving $\widetilde r^\dagger$ in
+\eqref{e:defect} transform by $\overline C_i$ directly by the
+dilation and the product state, with the means transforming by
+the same rule. For the commutators the required identity is
+\[
+   \sum_i\overline C_i D_i^+\mathsf S_i w_i
+    =\left(\sum_i\overline C_i D_i^+ C_i^T\right)\mathsf S'w'
+    =E_j^+\mathsf S'w'.
+\]
+The last equality is the unsymmetrized covariance identity for
+the \emph{reference} product including the vacuum. The vacuum
+defect vanishes at $n=0$. Thus \eqref{e:transfer} holds for Weyl
+tests. Both sides are normal linear functionals on bounded operators,
+by finite energy. The linear span of the Weyl operators is ultraweakly
+dense, giving the full identity.
+
+It follows that the transpose of \eqref{e:linear} sends
+$(\sqrt{\lambda_i}q_i)_i$ to $(\sqrt{c_j}q'_j)_j$.
+Duality in Lemma~\ref{lem:four} gives
+\begin{equation}\label{e:Q}
+                    \sum_j c_j Q(\omega_j)
+                         \le\kappa\sum_i\lambda_i Q(\rho_i).
+\end{equation}
+
+\subsection{Pairing with the thermal generator}
+
+At a reference of covariance $V^0$ use the thermal
+Ornstein--Uhlenbeck generator
+\begin{align*}
+   \mathcal G\gamma
+      &=\sum_b\big((n_b+1)\mathcal D[a_b]\gamma
+                            +n_b\mathcal D[a_b^\dagger]\gamma\big),\\
+   \mathcal D[A]\gamma
+      &=A\gamma A^\dagger
+             -\tfrac12(A^\dagger A\gamma+\gamma A^\dagger A).
+\end{align*}
+The ladders here are uncentered. On characteristic functions
+the corresponding evolution is
+\begin{equation}\label{e:ou}
+     \chi_t(z)=\chi_0(e^{-t/2}z)
+                   \exp\big(-(1-e^{-t})z^TV^0z/2\big).
+\end{equation}
+For example, couple each mode to its reference mode by a beam
+splitter with angle $\theta$, $\cos\theta=e^{-t/2}$. This gives
+\eqref{e:ou}. Expanding the unitary with generator
+$a^\dagger b-ab^\dagger$ through order $\theta^2$ and tracing
+the reference mode $b$ gives zero at first order and
+$(n+1)\mathcal D[a]+n\mathcal D[a^\dagger]$ at second order,
+using $\langle b^\dagger b\rangle=n$ and $\langle b^2\rangle=0$.
+Since $\theta^2/t\to1$, this gives the stated generator. The
+expansion is valid in trace norm for finite fourth number moments
+by the spectral theorem applied to a purification. Each word of
+degree at most four acts on that vector by the number-shift bound.
+
+All inputs can evolve for the same time. Substituting \eqref{e:ou}
+in \eqref{e:characteristic} and using \eqref{e:covariance} at the
+references yields \eqref{e:ou} at every output. Differentiating
+the product at zero gives
+\begin{equation}\label{e:simultaneous}
+       \sum_i T_{ji}(\mathcal G_i\rho_i)
+                                   =\mathcal G'_j\omega_j.
+\end{equation}
+The uncentered second moment evolves as
+$M_t=e^{-t}M_0+(1-e^{-t})V^0$.
+
+For use in the Gibbs equations we specify the weighted pairings.
+At our states $L^2(\mathcal G\gamma)L^2$ is trace class.
+For example $L^2 a\sqrt\gamma$ and $L^2a^\dagger a\sqrt\gamma$
+are Hilbert--Schmidt by the moment bounds, and the remaining factors
+are treated the same way. Thus any observable bounded in absolute
+form by $CL^4$ pairs with $\mathcal G\gamma$ by inserting $L^{-2}$
+on each side of the observable. For a positive pullback
+$T_{ji}^*H'_j$ this pairing equals that with $H'_j$ after applying
+$T_{ji}$. Indeed split the sandwiched generator into its positive
+and negative parts and conjugate each by $L^{-2}$. The resulting
+positive trace-class operators have finite fourth moments. For
+each one the assertion follows by bounded truncations and monotone
+convergence. The moment identities from \eqref{e:ou} hold in the
+same pairing, either by the generator on quadratic polynomials
+or by first cutting off the state in number and then passing to the
+limit by the shift estimates.
+
+For a current state $\gamma$ with reference Gibbs matrix $\beta$,
+\begin{equation}\label{e:entropy-pair}
+     \Tr(\mathcal G\gamma)(-\log\gamma)
+           = Q(\gamma)-\tfrac12\tr\beta(V_\gamma-V^0).
+\end{equation}
+To verify this formula consider one mode and write
+$k_{lk}=(n+1)p_k-np_l$, $h=\log(1+1/n)$. Expansion in the
+eigenbasis gives the entropy pairing as
+\[
+           \sum_{l,k}k_{lk}\log(p_k/p_l)|a_{lk}|^2 .
+\]
+Indeed the two jump terms give the logarithms at the arrival
+indices and the anticommutators give the negatives at the
+departure indices. Absolute convergence follows from the estimates
+after \eqref{e:defectbound} with uncentered ladders. To compute
+the pairing with the unbounded logarithm one can first use its
+bounded spectral truncations. They converge as forms on
+$\mathcal D(L^2)$ and are uniformly dominated by $CL^4$, which
+allows passage against the sandwiched trace-class operator.
+Replacing $a$ by its centered version does not change this sum,
+since the diagonal coefficient vanishes. The contribution to $Q$
+is
+\[
+        \sum_{l,k} k_{lk}\big(h+\log(p_k/p_l)\big)
+                                        |\widetilde a_{lk}|^2
+\]
+by the logarithmic mean formula. The extra term is
+$h(\langle\widetilde a^\dagger\widetilde a\rangle-n)$, precisely
+the contribution to $\tfrac12\tr\beta(V_\gamma-V^0)$. Summing
+gives \eqref{e:entropy-pair}.
+
+\subsection{The limit of the regularized minimizers}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{t:contraction}]
+Pair \eqref{e:stationary} with $\mathcal G_i\rho_i$ and sum over $i$.
+Equations \eqref{e:simultaneous} and \eqref{e:entropy-pair} turn the
+logarithms into dissipation and centered energy terms. The derivative
+of the quadratic potential uses $M_i$ in place of $V_{\rho_i}$.
+By \eqref{e:covariance} and \eqref{e:block}, all centered energy terms
+cancel, leaving
+\begin{align}
+  0={}&\sum_j c_j Q(\omega_j)-\sum_i\lambda_i Q(\rho_i)
+       -\tfrac12\sum_i\mu_i^T B_i\mu_i
+       +\zeta\sum_i\Tr(\mathcal G_i\rho_i)L_i^4 . \label{e:cancel}
+\end{align}
+On number vectors of total number $N$ and individual counts $k_b$,
+the adjoint on $f(N)$ has value
+\[
+ \sum_b\big((n_b+1)k_b[f(N-1)-f(N)]
+          +n_b(k_b+1)[f(N+1)-f(N)]\big).
+\]
+For $f(N)=(1+N)^4$ this is $-4N^4+O((1+N)^3)$ uniformly in the
+counts. It has a fixed upper bound. With \eqref{e:Q} this proves
+\[
+ (1-\kappa)\sum_i\lambda_i Q(\rho_i)
+           +\tfrac12\sum_i\mu_i^TB_i\mu_i\le C\zeta .
+\]
+The constant is independent of the minimizer. Thus every input
+defect and every input mean tends to zero as $\zeta\downarrow0$.
+
+Extract a trace-norm convergent subsequence of the inputs by the
+uniform energy bound. For a finite number-basis matrix unit $Z$,
+its $M$ norm in the current eigenbasis is uniformly bounded, since
+$M$ is bounded by a fixed multiple of the arithmetic weights.
+Both products of $Z$ with a ladder operator are bounded. Passing
+to the limit in $q^+(Z)$ therefore gives
+\[
+              (n+1)a\rho=n\rho a
+\]
+for each mode of the limiting input, by taking adjoints.
+To identify the solution, take number matrix elements. For count
+vectors $u,v$ and a mode $b$ the recurrence is
+\[
+ \sqrt{u_b+1}\,\rho_{u+e_b,v}
+       =\frac{n_b}{n_b+1}\sqrt{v_b}\,\rho_{u,v-e_b}.
+\]
+An entry with different counts on the two sides is zero by reduction
+in a differing mode and Hermiticity. Successive diagonal entries differ by a
+factor $n_b/(n_b+1)$ per added photon in mode $b$. Normalization
+therefore gives exactly $\sigma_i$.
+
+The output states converge to the references as well. The entropies
+converge on the bounded energy sets, the positive quadratic potential
+is lower semicontinuous, and the quartic penalty is nonnegative.
+The lower limit in \eqref{e:functional} is thus at least zero.
+This contradicts the negative bound $-a$ and proves the theorem.
+\end{proof}
+
+\section{One replacement for all Gaussian operations}
+\label{s:replace}
+
+Minimizing a different weighted sum for each choice of weights would
+allow the Gaussian inputs to depend on the experiment. We now show how
+to make a single choice. A strict quadratic cost makes the minimizing
+Gaussian \emph{unique}, even for an objective with many incompatible
+outputs. This uniqueness permits simultaneous comparison.
+
+\subsection{Strict support at prescribed entropies}\label{s:support}
+
+For centered Gaussian inputs of covariances $V=(V_i)_i$, write
+$e_j(V)$ for the entropy at output $j$, and $s(V_i)$ for the input
+entropy. Let
+\begin{equation}\label{e:weighted}
+       f(V)=\sum_j c_j e_j(V)+\frac12\sum_i\tr H_i V_i .
+\end{equation}
+Here $c_j\ge0$. An empty output list is allowed.
+
+\begin{lemma}\label{lem:strict}
+Suppose that all $H_i>0$, that independent positive definite Gaussian
+noise has been added at every output, and that $s_i>0$ for every input.
+The minimum of \eqref{e:weighted} subject to $s(V_i)=s_i$ is attained
+at a unique tuple $V^*$. All its Gaussian states $\sigma_i$ are faithful.
+There are $\lambda_i>0$ and $\alpha>0$ such that for arbitrary centered
+finite-energy input states $\rho_i$, with $\omega_j=\Phi_j(\bigotimes_i\rho_i)$,
+\begin{align}
+  &\sum_j c_j S_j(\omega_j)+\frac12\sum_i\tr H_i V_{\rho_i}-f(V^*)
+                                  \notag\\[-2pt]
+  &\qquad\ge
+       \sum_i\lambda_i\big(S(\rho_i)-s_i\big)
+           +\alpha\sum_i D(\rho_i\Vert\sigma_i).
+       \label{e:strict}
+\end{align}
+For noncentered inputs evaluate the relative entropies after centering.
+\end{lemma}
+
+\begin{proof}
+The quantum entropies are nonnegative and the added noise bounds
+the classical Gaussian entropies from below. The trace terms give
+compact sublevel sets of physical covariances. Continuity gives
+a minimum. Every output is at a smooth point of its Gaussian entropy.
+For a faithful Gaussian of covariance $W$ the differential is
+$\tfrac12\tr\beta_W\,\dd W$. Indeed the two relative entropies between
+nearby centered Gaussians bound the entropy increment from opposite
+sides using the initial and final Gibbs matrices. These matrices
+vary continuously on the faithful locus. A classical output gives the
+same formula with $\beta_W=W^{-1}$. In particular,
+\begin{equation}\label{e:grad}
+      2\nabla_i f=H_i+\sum_j c_j K_{ji}^T\beta'_j K_{ji}>0 ,
+\end{equation}
+where $\beta'_j$ is evaluated at the reference output.
+
+If a minimizing input has a pure Williamson mode, it also has a mode
+with occupation $n>0$. In this fixed Williamson frame raise the first
+occupation to $t$ and lower the second by $u$, with
+$g(n)-g(n-u)=g(t)$. Then
+$u\sim t\log(1/t)/g'(n)$. The change of $f$ is
+$O(t)-b u+o(u)$ with $b>0$ by \eqref{e:grad}, a contradiction.
+All the input covariances are therefore interior. The entropy
+constraints have nonzero gradients on disjoint blocks. The multiplier
+equations read
+\begin{equation}\label{e:multipliers}
+  \lambda_i\beta_i=H_i+\sum_j c_j K_{ji}^T\beta'_j K_{ji}.
+\end{equation}
+Each $\lambda_i$ is positive. Choose $\alpha>0$ so small that
+$\lambda_i>\alpha$ and $H_i-\alpha\beta_i\succeq0$ for all $i$.
+Theorem~\ref{t:contraction}, applied with input weights
+$\lambda_i-\alpha$ and omitting zero output weights, gives
+\[
+   \sum_i\lambda_i D(\rho_i\Vert\sigma_i)
+       -\sum_j c_j D(\omega_j\Vert\tau_j)
+       \ge\alpha\sum_iD(\rho_i\Vert\sigma_i),
+       \qquad \tau_j=\Phi_j\Big(\bigotimes_i\sigma_i\Big).
+\]
+For centered inputs the left side is the cost difference in
+\eqref{e:strict} minus its linear entropy term by
+\eqref{e:multipliers}. At equal input entropies, equality of costs
+therefore forces equality of the centered states. Displacements
+preserve every entropy and centered covariance at issue.
+\end{proof}
+
+\subsection{Simultaneous comparison of finitely many tests}
+
+For a tuple $\rho=(\rho_i)_i$ write
+$E_j(\rho)=S_j(\Phi_j(\bigotimes_i\rho_i))$. We prove a version that
+also applies to ensembles. In an ensemble the output entropy is
+computed conditionally on the label and then averaged.
+
+\begin{lemma}\label{lem:family}
+Fix finitely many input slots $i$ and Gaussian experiments $j$ on their
+product. Let $\rho=(\rho_i)_i$ be a random tuple of finite mean energy.
+There is no independence requirement on the random labels. Put
+\[
+  s_i=\bbE S(\rho_i),\qquad W_i=\bbE V_{\rho_i}.
+\]
+There exist centered Gaussian covariances $V_i$ such that
+\begin{equation}\label{e:family}
+     s(V_i)=s_i,\qquad V_i\preceq W_i,\qquad
+     e_j(V)\le \bbE E_j(\rho)\quad\text{for every }j .
+\end{equation}
+If a finite group permutes slots, preserving the tuple law and the
+list of experiments, $V$ can be chosen invariant.
+\end{lemma}
+
+\begin{proof}
+First assume $s_i>0$ and add positive Gaussian noise at each output,
+using the same noise in every orbit. Center all conditional states.
+Along with the entropy tests include finitely many directional costs
+$v^T V_i v$, with targets $v^T W_i v$, and close the list under the group.
+Include the trace in each slot. Index the resulting tests by $a$.
+Let $d_a(V)$ denote test minus target.
+All targets are finite by the mean energy bound and the added noise.
+On the compact simplex of all probability vectors $p$ set
+\begin{equation}\label{e:envelope}
+ m_\delta(p)=\min_{s(V_i)=s_i}
+          \left\{\sum_a p_a d_a(V)+\delta\sum_i\tr V_i\right\},
+                    \qquad \delta>0 .
+\end{equation}
+The minimizers lie in a common compact set for fixed $\delta$, by
+comparison with fixed thermal inputs. By Lemma~\ref{lem:strict}
+there is a unique minimizer $V(p)$. Compactness and uniqueness give
+continuity of $V(p)$. Applying \eqref{e:strict} to each realization
+and averaging cancels the entropy terms, giving
+\begin{equation}\label{e:simplex}
+                   m_\delta(p)\le\delta\sum_i\tr W_i .
+\end{equation}
+The function $m_\delta$ is concave and invariant under the group.
+Averaging a maximizer gives an invariant maximizer $p^*$, whose
+minimizer $V^*=V(p^*)$ is itself invariant by uniqueness.
+
+For any coordinate $a$, move from $p^*$ toward the vertex $e_a$,
+writing $p_t=(1-t)p^*+t e_a$. Evaluating the two minimization problems
+at each other's minimizers gives
+\[
+   (e_a-p^*)\cdot d(V(p_t))
+   \le\frac{m_\delta(p_t)-m_\delta(p^*)}{t}
+   \le(e_a-p^*)\cdot d(V^*).
+\]
+The middle expression is nonpositive. Letting $t$ decrease to zero
+and using \eqref{e:simplex} yields, for every $a$,
+\[
+     d_a(V^*)\le p^*\cdot d(V^*)\le\delta\sum_i\tr W_i .
+\]
+The trace tests allow passage to a convergent subsequence as
+$\delta\downarrow0$. The remaining directional inequalities follow
+by the finite intersection property on the same compact trace sets.
+
+For the boundary, add noise of variance $\eps$ at every input as
+well as at every output. The input entropies are then positive.
+The averaged input entropies and quantum output entropies converge by
+energy continuity and the integrable thermal bound. Each classical
+output law is smoothed by a Gaussian of covariance
+$\eps(I+K_jK_j^T)$. Its entropy converges by the Gaussian relative
+entropy identity, data processing and lower semicontinuity. The same
+argument supplies an integrable bound on the whole interval
+$0<\eps\le1$, since the original relative entropy to a fixed
+nondegenerate Gaussian reference is bounded by a constant times one
+plus the total conditional energy. Compactness under the trace bounds
+and continuity on Gaussian covariances now give \eqref{e:family}.
+\end{proof}
+
+\subsection{Repeated inputs and a simultaneous choice}
+\label{s:universal-proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:universal}]
+For a finite-energy state $\rho$ let
+\[
+       \mathcal K_\rho
+        =\{V:V+iJ/2\succeq0,\quad V\preceq V_\rho,\quad
+                    s(V)=S(\rho)\}.
+\]
+This is compact and nonempty by Lemma~\ref{lem:family} with one slot
+and the identity experiment. Alternatively one can cool the
+Williamson modes of $V_\rho$ until their total entropy is $S(\rho)$.
+
+Consider any finite collection of required inequalities. For each
+distinct state in the collection prepare as many slots as its
+largest multiplicity in any one inequality. Insert the state in
+each such slot. Every experiment acts on the slots it needs and
+discards the others. Include all permutations of the slots bearing
+the same state. Apply Lemma~\ref{lem:family} with this permutation
+group and a deterministic tuple. It gives identical covariances on
+all slots bearing the same state and satisfies every required
+inequality.
+
+In the product of the compact sets $\mathcal K_\rho$ over all
+finite-mode finite-energy states, each inequality specifies a
+closed set depending on finitely many coordinates. The preceding
+argument gives the finite intersection property. Compactness of the
+product gives a single assignment satisfying all the inequalities.
+Displace each resulting Gaussian to match the original first moment.
+This preserves every output entropy. For a Gaussian input the
+assignment fixes the state. Indeed if $U\preceq V$ and $U\ne V$
+are physical covariances then the centered Gaussian of covariance
+$V$ is a nontrivial mixture of distinct translates of that of
+covariance $U$, and strict concavity gives $s(U)<s(V)$.
+\end{proof}
+
+\subsection{A measurable assignment preserving products and symmetries}
+\label{s:equivariance}
+
+\begin{theorem}\label{t:equivariance}
+The assignment in Theorem~\ref{t:universal} can be chosen Borel
+for the trace norm, multiplicative on products and equivariant
+under Gaussian unitaries. Thus, simultaneously,
+\[
+ \Gamma(\rho\otimes\tau)=\Gamma(\rho)\otimes\Gamma(\tau),
+ \qquad \Gamma(U\rho U^*)=U\Gamma(\rho)U^* .
+\]
+\end{theorem}
+
+\begin{proof}
+Call a set of pairs $(\rho,V)$ compatible if $V\in\mathcal K_\rho$
+and every finite list of its pairs satisfies \eqref{e:common}, using
+the indicated covariances on the left. Different occurrences of one
+state may use different covariances. Means always match and may be
+omitted in entropy comparisons. Extend the graph provided by
+Theorem~\ref{t:universal} to a maximal compatible set $G$ by Zorn's
+lemma. A chain has compatible union because each test is finite.
+Write $G_\rho=\{V:(\rho,V)\in G\}$.
+
+Give the finite-energy state space the metric topology of trace-norm
+convergence together with convergence of first and second moments.
+It has the original Borel sets, since expectations of quadratures
+and their symmetrized products are Borel by spectral truncation and
+polarization. The closure of $G$ is compatible.
+Indeed, approximate each member of a finite list independently
+by graph points and use continuity of Gaussian entropies, energy
+continuity of quantum entropy and upper semicontinuity of differential
+entropy under convergence of laws and second moments. The latter
+follows by lower semicontinuity of relative entropy to a fixed
+nondegenerate Gaussian. First and second moments of each product
+output converge by the Gaussian channel formulas. Thus $G$ is closed by maximality and its fibers are
+nonempty compact sets.
+
+If a Gaussian unitary $U$ acts on covariances by $V\mapsto SVS^T$,
+then $G_{U\rho U^*}=SG_\rho S^T$. Indeed one may adjoin all the
+transformed pairs, absorbing each unitary into the corresponding
+experiment, and then apply the inverse. We also have
+\begin{equation}\label{e:productfiber}
+     G_{\rho\otimes\tau}
+       =\{V\oplus W:V\in G_\rho,\ W\in G_\tau\}.
+\end{equation}
+For inclusion from right to left, split each product slot in a test
+into two slots. For the reverse inclusion let a Gaussian in the
+left fiber have marginals $\sigma_1,\sigma_2$. Discarding either
+subsystem is an allowed experiment, so
+\[
+ S(\rho)+S(\tau)=S(\sigma_{12})
+   \le S(\sigma_1)+S(\sigma_2)\le S(\rho)+S(\tau).
+\]
+Thus the Gaussian is a product and both marginal entropies agree
+with their targets. Each marginal covariance can be adjoined to
+its own fiber since any occurrence can be supplied from a fresh
+copy of the product slot by discarding the other subsystem. This
+proves \eqref{e:productfiber}.
+
+The point of allowing several choices is that for $V,W\in G_\rho$
+we can find $Z\in G_\rho$ with $Z\preceq(V+W)/2$.
+Indeed, consider finitely many tests involving a proposed new pair
+$(\rho,Z)$ and any old pairs. Supply each new slot with the
+equiprobable ensemble of Gaussians of covariances $V,W$, independently
+across the new slots. Use the assigned Gaussians in the old slots.
+The average output entropies are bounded by the original targets
+by compatibility. Take as many new slots as the largest number
+needed in any test, include their permutations and apply
+Lemma~\ref{lem:family}. The old Gaussian slots remain unchanged by
+strict entropy increase under any nonzero covariance increment.
+The new slots have a common covariance $Z\preceq(V+W)/2$ with
+entropy $S(\rho)$. Compactness of $\mathcal K_\rho$ gives one such
+$Z$ for every test simultaneously, so maximality puts it in $G_\rho$.
+
+Minimize $\tr(V_\rho^{-1}V)$ on $G_\rho$. If two distinct matrices
+minimized it, strict concavity of Gaussian entropy would give
+$s((V+W)/2)>S(\rho)$. Indeed the mixture of the two centered
+Gaussians already has strictly greater entropy, and the Gaussian
+at its covariance maximizes entropy. The preceding $Z$ would then
+be strictly better for the trace objective since $V_\rho^{-1}>0$.
+This proves uniqueness. Invariance of the objective under simultaneous
+congruence gives equivariance, and its additivity on the two blocks
+in \eqref{e:productfiber} gives multiplicativity.
+
+For any closed set of matrices $B$, the minimum over $G_\rho\cap B$
+is lower semicontinuous in the moment topology, with the empty
+minimum taken as $+\infty$. This follows from closedness of $G$ and
+the local bound $V\preceq V_\rho$. Its equality with the unrestricted
+minimum is a Borel condition characterizing membership of the unique
+minimizer in $B$. The assigned covariance is therefore Borel.
+Restoring the first moments gives a Borel state assignment, since
+Gaussian states depend continuously in trace norm on these parameters
+by energy compactness and their characteristic functions.
+\end{proof}
+
+\section{Removing moment assumptions}\label{s:filter}
+
+A trace-norm approximation alone gives the wrong semicontinuity
+for lower bounds on a sum of output entropies. For a beam splitter
+one can use the photon-number filter on both inputs, as in
+\cite{Shunia}, and commute the combined filter through the splitter.
+Our outputs can involve squeezing, and no one unitary need produce
+them all. We instead write the filter as an average of displacement
+\emph{amplitudes}. Under each dilation these displacements factor
+across the output and its complement.
+
+\subsection{A common filter for all outputs}
+
+For $0<t<2$ put
+\begin{equation}\label{e:filter}
+  F_t=\int W(x)\,\gamma_t(\dd x)
+          =(1+t/2)^{-d}\left(\frac{1-t/2}{1+t/2}\right)^N ,
+       \qquad \rho_t=F_t\rho F_t/r_t,\quad r_t=\Tr F_t\rho F_t .
+\end{equation}
+Here $\gamma_t$ has covariance $tI$. The operator identity follows
+by taking diagonal expectations in every coherent state of
+displacement $y$. Both give
+$(1+t/2)^{-d}\exp(-t|y|^2/(2+t))$ by Gaussian integration and the
+Poisson law, respectively. Such expectations determine the operator
+by the number-basis power series in the coherent amplitude and its
+conjugate. The filter is a product over input factors, tends strongly
+to the identity, and produces finite moments of every order.
+Thus $r_t\to1$ and $\rho_t\to\rho$ in trace norm.
+
+Whenever $A=v^T R$ has finite second moment, the displacement rule
+gives $\|[A,F_t]\|\le |v|\sqrt t$ on its domain, by integrating
+the scalar displacement in the commutator. Hence
+$A F_t\sqrt\rho\to A\sqrt\rho$ in Hilbert--Schmidt norm. Means and
+variances along such directions converge. For a general
+positive semidefinite cost $H$, the expression $\tr HV_\rho$ means
+the sum of the variances of the rows of $H^{1/2}R$, and is
+$+\infty$ if a required second moment is infinite.
+
+\begin{lemma}\label{lem:filter}
+At every fixed quantum output of finite entropy the entropies for
+the filtered inputs converge to the original entropy. This includes
+the identity operation. For a classical output with density $p$ such
+that $\int(-p\log p)_+<\infty$, the differential entropies converge
+to $h(p)$, allowing $-\infty$.
+\end{lemma}
+
+\begin{proof}
+For a quantum channel purify the input and append the vacuum in
+the dilation. Regard the joint output vector as a Hilbert--Schmidt
+operator $A$ from the conjugate of the complementary space to the
+retained space, so the output is $AA^\dagger$. By symplectic
+covariance the operator for the \emph{unnormalized} filtered vector
+has the form
+\[
+          A_t=\int U(x) A V(x)\,\gamma_t(\dd x)
+\]
+with unitaries on the two sides, including the identity on the
+purification system. For each $k$ the sum of the first $k$ singular
+values is a unitarily invariant norm. Consequently for all $b>0$,
+\[
+       \sum_l(s_l(A_t)-b)_+
+         =\sup_{k\ge0}\left(\sum_{l=1}^k s_l(A_t)-kb\right)
+                   \le\sum_l(s_l(A)-b)_+ .
+\]
+Here $s_l$ denotes the singular values in decreasing order.
+Use the increasing convex function
+\[
+ \phi(u)=
+ \begin{cases}
+       -u^2\log u^2,&0\le u\le u_0,\\
+       4u_0u-u_0^2,&u>u_0 ,
+ \end{cases}
+ \qquad u_0=e^{-3/2}.
+\]
+Its affine part is tangent at the inflection point.
+Integrating the last inequality against $\dd\phi'(b)$ gives
+$\sum_l\phi(s_l(A_t))\le\sum_l\phi(s_l(A))$. The discrepancy
+between $\phi(u)$ and $-u^2\log u^2$ vanishes below $u_0$,
+so its sum involves a uniformly bounded number of singular values.
+It converges by Hilbert--Schmidt convergence. Normalizing the
+output divides its unnormalized entropy by $r_t$ and adds
+$\log r_t$. This proves the upper limit, and lower semicontinuity
+gives convergence.
+
+For a classical measurement with gain $K$ and effect measure $M$,
+write $p_t$ for the \emph{unnormalized} filtered output density.
+For a ball $B$ the triangle inequality gives
+\[
+    \left(\int_B p_t\right)^{1/2}
+     =\|M(B)^{1/2}F_t\sqrt\rho\|_2
+     \le\int\left(\int_{B-Kx}p\right)^{1/2}\gamma_t(\dd x).
+\]
+Divide by $\sqrt{|B|}$ and shrink the balls. The square roots
+of ball averages converge in $L^2$ by $L^1$ convergence of
+the averages. Convolution by any probability law is an $L^2$
+contraction, so taking a subsequence for almost everywhere
+convergence gives
+\[
+     \sqrt{p_t}\le \nu_t*\sqrt p,\qquad
+                 \nu_t=\mathcal N(0,tKK^T),
+\]
+including a singular $\nu_t$. By Jensen's inequality,
+\[
+ (-p_t\log p_t)_+\le\phi(\sqrt{p_t})
+                      \le \nu_t*\phi(\sqrt p).
+\]
+The right side converges in $L^1$, since
+$\phi(\sqrt p)\le(-p\log p)_++4p$.
+As $p_t\to p$ in $L^1$, this implies convergence of the positive
+entropy integrals, by taking almost everywhere convergent
+subsequences and applying Fatou's lemma to both the integrands and
+their differences from the majorants. For the other part use
+$p_t\le\nu_t*p$ and the increasing convex function $(u\log u)_+$
+when its integral is finite. If the integral is infinite, Fatou's
+lemma alone suffices. Normalization gives the claim.
+\end{proof}
+
+\subsection{Entropy constraints and entropy penalties}
+
+For a product of arbitrary states define
+\begin{equation}\label{e:cost}
+    F(\rho)=\sum_j c_j E_j(\rho)+P(\rho),\qquad
+    P(\rho)=\tfrac12\sum_i\tr H_i V_{\rho_i},\qquad H_i\succeq0 .
+\end{equation}
+Set $P(V)=\tfrac12\sum_i\tr H_i V_i$ on covariances.
+Use nonnegative weights and omit terms with zero coefficient.
+All infima over states below use defined extended-real expressions,
+excluding undefined differential entropies and differences of two
+positive infinities. We write $f(V)$ as in \eqref{e:weighted} and set
+\begin{align}
+   G(s)&=\inf_{S(\rho_i)=s_i} F(\rho),\qquad s\in[0,\infty)^k,
+                                   \label{e:fixedcost}\\
+   C(\lambda)&=\inf_{\rho}
+               \left(F(\rho)-\sum_i\lambda_i S(\rho_i)\right),
+                                  \qquad\lambda_i\ge0 .
+                                   \label{e:slopecost}
+\end{align}
+
+\begin{theorem}\label{t:optimal}
+The exact values are
+\begin{align}
+     G(s)&=\inf_{s(V_i)=s_i} f(V),\label{e:fixedGaussian}\\
+     C(\lambda)&=\inf_V
+              \left(f(V)-\sum_i\lambda_i s(V_i)\right)
+             =\inf_{s\ge0}\big(G(s)-\lambda\cdot s\big).
+                                  \label{e:slopeGaussian}
+\end{align}
+The covariances are physical and finite. The function $G$ is convex
+and coordinatewise nondecreasing. It is either continuous and finite
+on the whole orthant or identically $-\infty$. When $C(\lambda)$ is
+finite and all positive-weight output entropies and the penalty
+are finite, every positive-weight input has finite entropy.
+\end{theorem}
+
+\begin{proof}
+First take the Gaussian infimum on the right of
+\eqref{e:fixedGaussian}, denoting it temporarily by $G_0$.
+It is finite above at every $s$. For monotonicity, cool the
+Williamson modes of any input until the desired lower entropy
+is reached. This decreases the input covariance. Output Gaussian
+entropies are nondecreasing under positive covariance increments,
+since such increments are mixtures of displacements.
+For convexity take a two-point random tuple of Gaussian inputs
+and apply Lemma~\ref{lem:family}. This produces Gaussian inputs
+at the averaged entropy vector costing at most the averaged cost.
+Taking infima gives convexity, including an infimum of $-\infty$.
+
+If $G_0(s)=-\infty$ at one point, for any $t$ take $u$ strictly
+above both vectors coordinatewise and write $u=(s+(2u-s))/2$.
+Convexity and monotonicity give $G_0(t)\le G_0(u)=-\infty$.
+Otherwise $G_0$ is continuous on the relative interior of each
+face. At a point on such a face, projecting any approaching sequence
+onto the face decreases its coordinates, giving lower semicontinuity
+by monotonicity. Upper semicontinuity follows by perturbing any fixed
+Gaussian competitor continuously to the nearby entropies. One can
+heat a single mode to increase entropy and cool a positive mode to
+decrease it. This proves the continuity assertion.
+
+For finite-energy inputs both lower bounds follow from
+Theorem~\ref{t:universal}. For arbitrary inputs it suffices to
+consider finite penalties and output terms below $+\infty$. Use
+the product filter \eqref{e:filter}. By Lemma~\ref{lem:filter},
+$F(\rho_t)\to F(\rho)$, possibly with limit $-\infty$.
+At prescribed finite entropies the input entropies converge as
+well, so the lower bound by $G_0$ passes to the limit. For
+\eqref{e:slopeGaussian}, use lower semicontinuity of each input
+entropy in
+\[
+ F(\rho_t)\ge
+      \sum_i\lambda_iS((\rho_i)_t)
+       +\inf_V\left(f(V)-\sum_i\lambda_i s(V_i)\right)
+\]
+when the infimum is finite. This includes an infinite input
+entropy. Gaussian inputs give the reverse inequalities, including
+whenever the Gaussian infima are $-\infty$.
+\end{proof}
+
+As a consequence the finite values can be recovered from the supporting
+slopes,
+\begin{equation}\label{e:dual}
+            G(s)=\sup_{\lambda\ge0}
+                         \big(C(\lambda)+\lambda\cdot s\big).
+\end{equation}
+Indeed extend $G$ to $\R^k$ by applying it to the coordinatewise
+positive parts. This gives a continuous convex function, and every
+supporting slope is nonnegative.
+
+\section{Finiteness and sharp logarithmic growth}\label{s:rank}
+
+A large covariance eigenvalue can coexist with a very small
+one in its conjugate direction. A test of expanding subspaces
+alone misses the second contribution to the output determinant.
+We now quantify both effects, also in the presence of singular noise.
+
+\subsection{The subspace criteria}
+
+At each input take real subspaces $U_i,L_i$ satisfying
+\begin{equation}\label{e:flags}
+       J_i L_i\subseteq U_i\subseteq L_i^\perp,\qquad
+                              U_i\subseteq\ker H_i .
+\end{equation}
+We use $L_i$ here for a subspace. Put $U=\bigoplus_i U_i$,
+$L=\bigoplus_i L_i$ and
+\begin{equation}\label{e:fj}
+   F_j(L)=\{w\in\R^{m_j}:Y_j w=0,\ K_j^T w\in L\}.
+\end{equation}
+Define the difference
+\begin{equation}\label{e:gap}
+ \Delta(U,L)=
+       \sum_j c_j\big(\dim K_j U-\dim F_j(L)\big)
+          -\sum_i\lambda_i(\dim U_i-\dim L_i).
+\end{equation}
+
+\begin{theorem}\label{t:rank}
+The constant $C(\lambda)$ is finite exactly when
+$\Delta(U,L)\ge0$ for every choice \eqref{e:flags}. For $G(s)$
+the criterion is the same restricted to
+\begin{equation}\label{e:fixedflags}
+                         U_i=J_iL_i\quad\text{for all }i .
+\end{equation}
+In particular the latter test is independent of $s$ and of $\lambda$.
+
+In either problem the Gaussian objective is coercive on its
+covariance domain exactly when every nonzero test is strict.
+In that case a finite Gaussian optimizer exists. More precisely,
+let $\delta$ be the least $\Delta$ on the respective nonzero tests,
+taking $\delta=+\infty$ if none exist. Denote the Gaussian objective
+by $F_*$, namely $f$ at prescribed entropies and
+$f-\sum_i\lambda_i s(V_i)$ otherwise. If $\delta$ is finite, then
+as $R\to\infty$,
+\begin{equation}\label{e:shell}
+   \inf_{\max_i\|V_i\|_{\op}=R} F_*(V)
+                 =\tfrac12\delta\log R+O(1).
+\end{equation}
+With $\max_i\|V_i\|_{\op}\le R$ in place of equality, the coefficient
+is $\tfrac12\min(0,\delta)$, also for $\delta=+\infty$. For this
+upper cutoff the formula is unchanged if arbitrary states of such
+covariances are allowed.
+\end{theorem}
+
+To see that the minimum defining $\delta$ exists for a nonempty
+test set, note that only finitely many integer dimensions can occur.
+For purely quantum outputs the prescribed-entropy value is always
+finite, as is clear from nonnegativity. In the criterion this is
+also visible directly. For $w\in F_j(L)$ the null-noise condition
+and \eqref{e:characteristic} give
+$J'_jw=K_j J_{\rm in}K_j^T w\in K_j U$.
+Since $J'_j$ is invertible, $\dim F_j(L)\le\dim K_j U$.
+
+\subsection{Covariances realizing a pair}
+
+For a quantum covariance of $d$ modes, uniformly on the physical cone,
+\begin{equation}\label{e:logdet}
+      s(V)=\tfrac12\log\det V+O(d).
+\end{equation}
+Indeed $g(n)-\log(n+1/2)$ is bounded on $[0,\infty)$.
+The corresponding classical formula is exact up to a constant.
+
+Fix a nonzero pair \eqref{e:flags} and decompose each input
+orthogonally into $U_i,L_i$ and their joint complement $T_i$.
+For $t\ge1$ use
+\begin{equation}\label{e:exampleflag}
+        V_i=b_i(t\Pi_{U_i}+t^{-1}\Pi_{L_i}+\Pi_{T_i}),
+\end{equation}
+with orthogonal projections $\Pi$. In the slope problem one can
+choose fixed $b_i$ large enough to ensure physicality. Indeed every
+nonzero entry of $J_i$ touching $L_i$ pairs it with $U_i$, so the norm
+of $V_i^{-1/2}J_i V_i^{-1/2}$ is bounded by a constant times $1/b_i$.
+In the prescribed-entropy problem \eqref{e:fixedflags} makes
+\eqref{e:exampleflag} a symplectic squeeze of $b_iI$.
+Choose $b_i$ by $d_i g(b_i-1/2)=s_i$. The penalty stays bounded.
+
+In the determinant of \eqref{e:covariance} the Cauchy--Binet formula
+uses columns from $K_j U$, $K_j L$, $K_j(\bigoplus_i T_i)$ and
+$Y_j^{1/2}$, of exponents $1,-1,0,0$ respectively in the squared
+minors. More precisely use the images of orthonormal bases for
+the subspaces. These columns span the output. The largest exponent
+is obtained by extending a basis of the positive columns first
+by zero columns and finally by negative ones. The number of
+positive columns selected is $\dim K_j U$ and the number of
+negative columns required is the codimension of
+$K_j L^\perp+\Ran Y_j^{1/2}$, namely $\dim F_j(L)$.
+All coefficients are nonnegative and the maximal one is positive.
+Together with \eqref{e:logdet} this gives
+\[
+                F_*(V)=\tfrac12\Delta(U,L)\log t+O(1).
+\]
+At least one $U_i$ is nonzero. Thus the largest covariance eigenvalue
+is a fixed positive multiple of $t$ for all large $t$. This proves
+necessity, failure of coercivity at equality and the upper bound
+in \eqref{e:shell}.
+
+\subsection{A lower bound along arbitrary escaping sequences}
+
+We prove the uniform lower bound, with $R=\max_i\|V_i\|_{\op}$,
+\begin{equation}\label{e:uniformshell}
+          F_*(V)\ge\tfrac12\delta\log R+\tfrac12 P(V)-O(1).
+\end{equation}
+When $\delta=+\infty$ any fixed positive number may take its place.
+It suffices to obtain a bound along a subsequence of any proposed
+sequence of violations with unbounded deficit. Bounded sets of
+physical covariances are relatively compact in the physical cone,
+where the objectives are continuous. We may therefore take $R\to\infty$
+and pass to convergent orthonormal eigenframes in each input.
+
+Write $e_{ia}$ for the \emph{limiting} eigenvectors and $r_{ia}$ for
+the logarithms of the actual eigenvalues along the sequence.
+Whenever $e_{ia}^TJ_i e_{ib}\ne0$, the corresponding entries
+in the actual frames stay bounded away from zero. The two-coordinate
+principal minor of $V_i+\mathrm iJ_i/2$ then gives
+$r_{ia}+r_{ib}\ge-C$ uniformly. Choose a common constant $b\ge0$
+so that $w_{ia}=r_{ia}+b$ satisfy
+\[
+          w_{ia}+w_{ib}\ge0
+                       \quad\text{if }e_{ia}^T J_i e_{ib}\ne0 .
+\]
+For $t>0$ use the limiting frame to form
+\[
+        U_i(t)=\operatorname{span}\{e_{ia}:w_{ia}>t\},\qquad
+        L_i(t)=\operatorname{span}\{e_{ia}:w_{ia}<-t\}.
+\]
+Thus $J_iL_i(t)\subseteq U_i(t)\subseteq L_i(t)^\perp$.
+Up to the fixed shift, the input logarithmic determinant is
+\begin{equation}\label{e:layerinput}
+    \log\det V_i=\int_0^\infty
+                 (\dim U_i(t)-\dim L_i(t))\,\dd t-2d_i b .
+\end{equation}
+Every integrand here is a nonnegative integer. The union of the
+nonzero levels has length $\log R+b$ for large $R$, since any low
+direction has a high partner.
+
+At output $j$ give the columns $K_{ji}e_{ia}$ weights $w_{ia}$
+and the columns of $Y_j^{1/2}$ weight zero. Every basis among these
+limiting columns has its actual determinant bounded away from zero
+along the tail, simultaneously for this finite list of bases.
+Cauchy--Binet gives
+\[
+        \log\det\left(\sum_i K_{ji}V_i K_{ji}^T+Y_j\right)
+                  \ge \max_{\mathcal B}\sum_{a\in\mathcal B}w_a-O(1)
+\]
+over column bases $\mathcal B$, absorbing the fixed shift.
+A greedy basis in decreasing order of weight attains the maximum.
+Indeed for each threshold it contains a maximal independent set of
+columns above the threshold, and likewise at or above it. Thus its
+weight is exactly
+\[
+       \int_0^\infty
+         \big(\dim K_j U(t)-\dim F_j(L(t))\big)\,\dd t .
+\]
+For the negative part, the number of chosen columns below $-t$
+is the codimension of the span at or above $-t$, as in the preceding
+subsection. This proves the formula even with dependent noise columns.
+
+There are two possible exceptions to applying the test on a level.
+First put
+\[
+ q=\max\big(\{0\}\cup
+             \{w_{ia}:e_{ia}^T H_i e_{ia}>0\}\big).
+\]
+For $t>q$, every $U_i(t)$ lies in $\ker H_i$. If $q>0$, the
+actual direction realizing $q$ has its penalty coefficient bounded
+away from zero. Hence $P(V)\ge c e^q-O(1)$ for some $c>0$.
+Second, in the fixed-entropy problem \eqref{e:logdet} bounds each
+input log determinant, so \eqref{e:layerinput} bounds the total
+length of the levels with $\dim U_i(t)>\dim L_i(t)$ for any $i$.
+At all remaining levels $U_i(t)=J_i L_i(t)$.
+
+Combine the determinant bounds with \eqref{e:logdet}. In the
+fixed-entropy case take $\lambda=0$ in this computation.
+On each nonzero level outside the exceptional set the difference
+is at least $\delta$. All dimensions are bounded, so for a constant $C$
+independent of the index on the subsequence,
+\[
+         2F_*(V)\ge 2P(V)+\delta(\log R+b)-C(1+q).
+\]
+The exponential lower bound for $P$ absorbs the last term,
+proving \eqref{e:uniformshell}. This excludes any sequence with
+unbounded deficit. Together with \eqref{e:exampleflag} and the
+compactness of bounded covariance sets it proves all the Gaussian
+claims in Theorem~\ref{t:rank}. The upper cutoff is preserved by
+Theorem~\ref{t:universal}, so its value is the same for arbitrary
+states. This proves the theorem.
+
+\begin{proof}[Proof of Theorem~\ref{t:opening}]
+Take one input, $K_j=B_j$, $Y_j=0$, $H=0$ and $\lambda=1$.
+Theorems~\ref{t:optimal} and~\ref{t:rank} give exactly the stated
+constant, the subspace tests, the strict-case attainment and the
+moment-free conclusion.
+\end{proof}
+
+Coercivity here concerns Gaussian covariances. For a one-mode vacuum
+attenuator of transmissivity $0<\eta<1$, with $H=0$, $\lambda=1$
+and $c=2$, every nonzero slope test is strict. Nevertheless the
+normalized even superpositions of two opposite coherent states have
+zero mean and arbitrarily high energy. In a beam splitter dilation
+with vacuum their output vector is a sum of two product vectors.
+The retained entropy is at most $\log 2$, while the input is pure.
+
+\section{Exact covariance and entropy constraints}
+\label{s:exactcov}
+
+Theorem~\ref{t:universal} also determines the sharp bounds when
+every entry of the input covariance is prescribed. The key is that
+a unitary arbitrarily close to the identity can change the variance
+along one chosen axis by any positive amount, leaving all the other
+entries unchanged in an adapted frame. This preserves the whole
+spectrum of the state, even for a pure input.
+
+\begin{theorem}\label{t:localorbit}
+Let $\rho$ have finite energy. For every real $W\succeq V_\rho$ and
+every $\epsilon>0$ there exists a unitary $U$ with
+$\|U-I\|_{\op}<\epsilon$ such that $U\rho U^*$ has the same first
+moments as $\rho$ and covariance exactly $W$.
+Conversely, only such matrices $W$ are attainable for every
+$\epsilon>0$.
+\end{theorem}
+\begin{proof}
+Write $\langle\cdot\rangle$ for expectation in $\rho$.
+On $d$ modes take a real unit vector $v$ and let
+$X=(-Jv)^T R$, so $[R_a,X]=iv_a I$.
+For a smooth bounded real function $f$ with bounded derivative,
+$U=\exp(-if(X))$ satisfies
+\[
+                  U^* R U=R+v f'(X).
+\]
+This identity holds on the common finite-energy form domain.
+Indeed, by a passive change of modes $X$ becomes the first position
+coordinate, and the assertion follows by differentiation. Put
+$g=f'$. To obtain a covariance increment $bvv^T$, $b>0$, it suffices
+that
+\[
+  \langle g(X)\rangle=0,\qquad
+  \re\langle R_a g(X)\rangle=0\quad(1\le a\le 2d),\qquad
+  \langle g(X)^2\rangle=b .
+\]
+The middle expression is the real part of the Hilbert--Schmidt
+inner product of $R_a\sqrt\rho$ and $g(X)\sqrt\rho$.
+
+For a large integer $n$, use the $2d+2$ functions $\cos(knx)$,
+$1\le k\le 2d+2$. Their Gram matrix in the law of $X$ tends to
+$I/2$ by the Riemann--Lebesgue lemma, since a position coordinate
+has a density. The $2d+1$ homogeneous linear conditions have a
+nonzero real solution in this span. Normalize it by the last
+condition. The resulting coefficient vectors stay bounded, so
+termwise integration gives a primitive with
+$\|f\|_\infty=O(\sqrt b/n)$. Hence $\|U-I\|_{\op}$ can be as
+small as desired.
+
+Decompose $W-V_\rho$ into rank-one increments and apply this
+construction successively, always using the current state. The
+distances of the factors from the identity bound that of their
+product by their sum. For the converse, norm convergence of the
+unitaries gives trace norm convergence of the states. Lower
+semicontinuity of every centered directional second moment, with
+the common first moments fixed, gives $V_\rho\preceq W$.
+\end{proof}
+
+In particular, at fixed first moments and entropy, the trace norm
+closure of the states of covariance $W$ consists exactly of the
+states of covariance at most $W$ with those first moments and entropy.
+Indeed the common energy bound gives entropy continuity, and the
+first moments converge by truncation using the second moment bound.
+Theorem~\ref{t:localorbit} gives the reverse inclusion.
+
+Fix physical matrices $W_i$ and $0\le s_i\le s(W_i)$.
+For $m$ Gaussian experiments define $\mathcal A$ to be the set of
+output entropy vectors $(E_j(\rho))_j$ on product inputs with
+$V_{\rho_i}=W_i$ and $S(\rho_i)=s_i$. Write $\mathcal B$ for the set
+of vectors $(e_j(V))_j$ on Gaussian inputs subject to
+\[
+             V_i\preceq W_i,\qquad s(V_i)=s_i .
+\]
+First moments can be fixed arbitrarily.
+
+\begin{corollary}\label{t:exactcov}
+We have $\overline{\mathcal A+[0,\infty)^m}=\mathcal B+[0,\infty)^m$.
+The infimum of any continuous coordinatewise nondecreasing function
+of the output entropies on $\mathcal A$ is its minimum on
+$\mathcal B$. For each tuple of Gaussian competitors, one sequence
+of inputs satisfying the exact constraints gives convergence of
+the output entropy for every fixed Gaussian experiment.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{t:universal} gives the forward inclusion, since
+$\mathcal B$ is compact. Apply Theorem~\ref{t:localorbit} on
+each input of a Gaussian competitor. The resulting products
+converge in trace norm with uniformly bounded energy. Quantum
+outputs have the same properties, so their entropies converge.
+
+For a classical output the densities converge in $L^1$ with
+uniformly bounded second moments. We give the additional integrability
+argument for entropy continuity. A Gaussian measurement of $m'$ real
+coordinates is a joint position measurement after adding vacuum
+modes and applying a fixed symplectic transformation. Indeed, for
+gain $K$ and noise $N'$ factor $2N'-iKJK^T=ZZ^*$ and take
+$B=(\re Z,-\operatorname{Im}Z)$, in the order of positions followed
+by momenta with
+$J=\left(\begin{smallmatrix}0&I\\-I&0\end{smallmatrix}\right)$.
+Then $BB^T=2N'$ and $BJB^T=-KJK^T$. The rows of $(K,B)$ are
+independent on the effective output space and commute, so extend to
+a symplectic frame. In the measured modes write the position density
+as $p=\sum_k t_k|\varphi_k|^2$ from a spectral decomposition.
+The kinetic energy bound gives a uniform bound on
+$\sum_k t_k\|\varphi_k\|_{H^1(\R^{m'})}^2$.
+Sobolev embedding and the triangle inequality thus bound
+$\|p\|_{1+\epsilon}$ uniformly for some $\epsilon>0$.
+This controls the tail of $p\log p$ at large values of $p$.
+For the other part use
+$(-p\log p)_+\le |x|p+e^{-|x|}/e$ and the second moment bound
+outside large balls. On a fixed ball, truncation and convergence
+in measure now give convergence of the entropy integrals.
+This proves $\mathcal B\subseteq\overline{\mathcal A}$.
+\end{proof}
+
+For example, send a pure one-mode input of prescribed covariance
+$W\succ I/2$ through a beam splitter of transmissivity $0<\eta<1$
+with vacuum in the other port. The infimum of the retained entropy
+is zero by the vacuum competitor. If it were attained, the two
+outgoing modes would form a product state. Their cross covariance,
+up to sign, is $\sqrt{\eta(1-\eta)}(W-I/2)$, which is nonzero.
+
+\section{Sharp exponential inequalities for independent inputs}
+\label{s:analytic}
+
+The entropy constant also determines a trace inequality. For one
+input, Berta, Sutter and Walter \cite[Proposition 3.4, footnote 4]{BST}
+asked about removing the moment hypothesis in their geometric
+inequalities (17) and (18). The proposition is numbered III.4
+in the preprint. De Palma and Trevisan
+\cite[Appendix A, (A3)]{DPT} give a balanced exponential inequality
+for positive definite tests whose logarithms belong to the respective
+adjoint domains. We work with forms, including at singular tests.
+For several independent inputs we take the exponential on any one
+input after averaging the potential over the others. This retains
+the restriction to product states in the entropy problem.
+
+Write $C$ for the sharp lower bound in Theorem~\ref{t:optimal} on
+the sum of the weighted output entropies and the covariance penalties
+minus $\sum_i\lambda_i S(\rho_i)$.
+Terms with zero coefficient in this entropy expression are omitted.
+For the trace inequality use the potential
+\[
+ D_{\rm pot}=\tfrac12\sum_i R_i^T H_i R_i .
+\]
+Its expectation dominates the covariance penalties and agrees with
+them on centered Gaussian inputs. The quadratic terms are sums of
+squares, defined by factoring the positive semidefinite matrices $H_i$.
+
+Fix an input $r$. On each other input take a state $\rho_i$ of finite
+entropy if $\lambda_i>0$, and any state otherwise.
+Let $\mathbb E_{\widehat r}$ denote expectation against their product,
+leaving an operator on input $r$. For each output take a density
+operator or a bounded probability density $\omega_j$, as appropriate.
+Use Schatten or Lebesgue quantities
+$\|\omega_j\|_p=(\Tr\omega_j^p)^{1/p}$ or
+$(\int\omega_j^p)^{1/p}$ for $0<p<\infty$,
+and the operator or essential supremum norm at $p=\infty$.
+Require $\|\omega_j\|_{1/c_j}<\infty$, with $1/0=\infty$.
+Set
+\[
+ A_r=\mathbb E_{\widehat r}\left[
+ D_{\rm pot}+\sum_j\Phi_j^*(-\log\omega_j)\right].
+\]
+Take $-\log 0=+\infty$. After adding constants, the summands
+are nonnegative. Pull back their bounded spectral truncations
+and take the increasing limit of the resulting forms. This defines
+a closed form, since a Cauchy sequence in the form norm converges
+in each truncated form with the same uniform Cauchy bound.
+Use its associated operator on the closure of the form domain
+and extend its negative exponentials by zero on the orthogonal
+complement. For a lower bounded form $A$ put
+\[
+ Z_\lambda(A)=
+ \begin{cases}
+  (\Tr e^{-A/\lambda})^\lambda,&\lambda>0,\\
+  \|e^{-A}\|_\infty,&\lambda=0 .
+ \end{cases}
+\]
+
+\begin{theorem}\label{t:analytic}
+For each choice of $r$ we have
+\[
+ \sup_{\rho_i\ (i\ne r),\ \omega_j}
+ \frac{Z_{\lambda_r}(A_r)
+        \exp\bigl(\sum_{i\ne r}\lambda_i S(\rho_i)\bigr)}
+      {\prod_j\|\omega_j\|_{1/c_j}}
+ = e^{-C}.
+\]
+The supremum is unchanged if all the fixed inputs and tests are
+Gaussian. It is finite exactly under the slope criterion of
+Theorem~\ref{t:rank}.
+\end{theorem}
+
+\begin{proof}
+For the upper bound take $C$ finite. Let $v_k$ be any finite
+orthonormal family in the form domain, and put
+$\rho_r=\sum_k p_k|v_k\rangle\langle v_k|$ for a probability vector
+$p$. For the resulting outputs $\eta_j$ the Gibbs inequality gives
+\[
+ c_j S(\eta_j)\le
+ \langle-\log\omega_j\rangle_{\eta_j}+\log\|\omega_j\|_{1/c_j}
+\]
+at positive weights, with differential entropy for a density.
+Indeed, use $\omega_j^{1/c_j}$ normalized to have mass one.
+In the classical case the positive entropy part is integrable by
+$-x\log x\le -x\log y+y/e$ with $y=\omega_j^{1/c_j}$.
+All terms on the right are finite. Thus the entropy lower bound
+excludes any negatively infinite term at positive weight.
+At weight zero the right side is nonnegative. Consequently
+\[
+ \lambda_r H(p)-\sum_k p_k A_r[v_k]
+ +\sum_{i\ne r}\lambda_i S(\rho_i)
+ \le \sum_j\log\|\omega_j\|_{1/c_j}-C ,
+\]
+where $H(p)=-\sum_k p_k\log p_k$.
+
+For $\lambda_r=0$ use the infimum of the form on unit vectors.
+If $\lambda_r>0$, maximizing the first two terms over $p$ gives
+$\lambda_r\log\sum_k\exp(-A_r[v_k]/\lambda_r)$.
+Any spectral subspace below a finite level must therefore have
+finite dimension. Taking its eigenbasis in this estimate and
+letting the level increase gives the asserted upper bound.
+The zero form domain contributes zero.
+
+For the reverse bound take any centered product Gaussian input
+$\bigotimes_i\sigma_i$ and its outputs $\eta_j$.
+Freeze $\rho_i=\sigma_i$ for $i\ne r$.
+For $c_j>0$ choose $\omega_j$ proportional to $\eta_j^{c_j}$,
+which is normalizable and Gaussian. The Gibbs bound is then exact.
+For a zero weight take $\omega_j$ proportional to $e^{-\delta N_j}$
+on a quantum output, with number operator $N_j$, or to
+$e^{-\delta|x|^2}$ on a classical output. The excess in the zero
+weight bound tends to zero as $\delta\downarrow0$ for each fixed
+Gaussian input. All form expectations at $\sigma_r$ are finite.
+By the Gibbs variational inequality, or the spectral infimum at
+zero weight,
+\[
+ \log Z_{\lambda_r}(A_r)
+ \ge \lambda_r S(\sigma_r)-\langle A_r\rangle_{\sigma_r}.
+\]
+The logarithm of the ratio in the theorem is therefore at least
+the negative of the entropy objective at this input, up to a term
+tending to zero. The Gaussian infimum in Theorem~\ref{t:optimal}
+gives the reverse inequality, also when $C=-\infty$.
+\end{proof}
+
+For the geometric data of \cite[Proposition 3.4]{BST} the entropy
+constant is zero. The finite-energy inequality gives the lower bound
+on Gaussian inputs and the vacuum gives equality. Thus both (17)
+and (18) hold without the moment assumptions in that proposition.
+
+\section{Parallel uses with entangled inputs}\label{s:parallel}
+
+Let $r=1,\ldots,n$ index possibly different networks with the same
+input and output labels. In network $r$, channel $\Phi_j^{(r)}$
+acts on $\bigotimes_i A_i^{(r)}$. Combine the networks by taking
+\[
+     A_i=\bigotimes_r A_i^{(r)},\qquad
+     \Phi_j=\bigotimes_r\Phi_j^{(r)}.
+\]
+Use one output type, quantum or classical, per label $j$. The input
+is a product over $i$, but the state in one slot $i$ may be entangled
+across all $n$ uses. The entropy at $j$ is the joint output entropy
+of these uses. Applying Theorem~\ref{t:universal} directly would
+give a Gaussian that could still have correlations across uses.
+The following refinement removes these correlations simultaneously.
+
+\begin{theorem}\label{t:parallel}
+For a random input tuple as in Lemma~\ref{lem:family}, let $V_{ir}$
+denote the covariance of the marginal of $\rho_i$ on $A_i^{(r)}$.
+There exist Gaussian covariances $U_{ir}$ with
+\begin{align}
+   U_{ir}&\preceq\bbE V_{ir},\qquad
+     \sum_r s(U_{ir})=\bbE S(\rho_i),\label{e:parallel-input}\\
+     \sum_r e_j^{(r)}((U_{ir})_i)&\le
+              \bbE S_j\!\left(\Phi_j\!\left(\bigotimes_i\rho_i\right)\right)
+                        \quad\text{for every }j .\label{e:parallel-output}
+\end{align}
+For identical networks there is also a common choice $U_{ir}=U_i$
+satisfying the entropy assertions and the averaged bound
+$U_i\preceq n^{-1}\sum_r\bbE V_{ir}$.
+\end{theorem}
+
+\begin{proof}
+We give the changes to Lemmas~\ref{lem:strict} and~\ref{lem:family}.
+First add positive input and output noise as there and fix positive
+total input entropies $s_i$. Minimize over \emph{block diagonal}
+Gaussian competitors with blocks $U_{ir}$, under
+$\sum_r s(U_{ir})=s_i$. Use the weighted sum of the left sides in
+\eqref{e:parallel-output}, and any strictly positive quadratic
+costs $H_{ir}$ on the separate blocks. At a minimum every block
+is faithful. For a pure mode one can transfer entropy from a positive
+mode in the same input $i$, possibly in another use, by the variation
+in Lemma~\ref{lem:strict}. The same multipliers occur at every $r$, giving
+\[
+      \lambda_i\beta_{ir}=H_{ir}
+                +\sum_j c_j (K_{ji}^{(r)})^T
+                                \beta_{jr}' K_{ji}^{(r)} .
+\]
+These are precisely \eqref{e:multipliers} on the combined system
+with $H_i=\bigoplus_r H_{ir}$. Indeed all reference inputs and
+outputs factor across uses, so all their Gibbs matrices are block
+diagonal. The strict support bound \eqref{e:strict} follows for
+\emph{arbitrary} states in each slot $i$. Thus the block diagonal
+minimizer is unique and it compares to the actual entangled
+competitors.
+
+Apply the simplex argument \eqref{e:envelope} to the joint output
+entropies and to directional costs on each block. The just proved
+support estimate gives \eqref{e:simplex}, with the sum of the
+marginal traces on the right. The directional derivatives give all
+the required bounds simultaneously. The same trace compactness and
+noise limits apply. For identical networks first permute the uses
+uniformly at random, with one common permutation in all input slots.
+The joint output entropies are unchanged, the marginal covariance
+bounds become their averages and the maximizing weights can be made
+permutation invariant. Uniqueness makes the blocks identical in
+this case.
+\end{proof}
+
+\begin{corollary}\label{t:additivity}
+Use common output weights $c_j$ and input penalties with
+$H_i=\bigoplus_r H_{ir}$. Then
+\begin{equation}\label{e:infconvolution}
+  G_{\rm par}(s)=
+      \inf_{\substack{s^{(r)}\ge0\\ \sum_r s^{(r)}=s}}
+                   \sum_r G_r(s^{(r)}),\qquad
+    C_{\rm par}(\lambda)=\sum_r C_r(\lambda).
+\end{equation}
+For $n$ identical networks with identical penalties,
+$G_{\rm par}(s)=nG_1(s/n)$.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{t:optimal} it suffices to test Gaussian inputs.
+Equations \eqref{e:parallel-input} and \eqref{e:parallel-output}
+give one direction of the first equality, and independent choices
+in each use give the other. Subtract the linear entropy term and
+take the infimum over $s$ for the second equality. Convexity gives
+the identical case.
+\end{proof}
+
+\section{Classical capacity of compound Gaussian channels}
+\label{s:compound}
+
+A transmitter has to choose a code before it knows which channel
+will be used. The channel then stays fixed for the whole transmission.
+The receiver also uses one decoder. In this setting a separate
+Gaussian optimizer for each channel does not specify a common code.
+We show that one pure Gaussian seed and one displacement distribution
+suffice.
+
+Let $\mathscr T$ be a nonempty compact family of bosonic Gaussian
+channels with fixed input and output mode counts. Compactness refers
+to the ordinary topology of the gain, noise and displacement parameters.
+Allow an input Hamiltonian $H_{\rm en}=\tfrac12R^T A R$ with $A>0$.
+Write $E_0$ for its ground energy. A code of length $n$ and size $M$
+uses arbitrary states $\rho_x$ on the $n$ inputs, including entangled
+states, and one decoding measurement on the $n$ outputs. We require
+\[
+ \frac1M\sum_{x=1}^M\Tr\rho_x\sum_{r=1}^n H_{\rm en}^{(r)}
+                                             \le nE,\qquad E\ge E_0.
+\]
+The error probability for equiprobable messages must tend to zero
+uniformly over $\Phi\in\mathscr T$, using $\Phi^{\otimes n}$.
+Capacity is the supremum of achievable asymptotic rates in nats per
+use without feedback or shared entanglement. Write
+$e_\Phi(V)=s(K_\Phi V K_\Phi^T+Y_\Phi)$.
+
+\begin{theorem}\label{t:compound}
+The classical capacity of the compound family is
+\begin{equation}\label{e:compound}
+ \max_{\substack{U\ \mathrm{pure\ Gaussian},\ U\preceq V\\
+                       \tr AV/2\le E}}
+        \ \min_{\Phi\in\mathscr T}
+                \big(e_\Phi(V)-e_\Phi(U)\big).
+\end{equation}
+Here $U$ denotes a pure Gaussian covariance. The same value holds
+under a per-codeword mean energy bound and uniform maximal error.
+The rates below \eqref{e:compound} are achievable by products of
+displacements of a common pure Gaussian state.
+\end{theorem}
+
+For one channel this agrees with \cite[Theorem~6]{GA}. For compound
+classical-quantum coding under energy constraints, including Gaussian
+models with unknown noise, phase or attenuation, see \cite{CNR}.
+We will use the finite-alphabet finite-output-dimensional theorem
+of \cite[Theorem~1]{BBJN} after a common truncation. The main step
+here is a simultaneous converse for arbitrary quantum codewords.
+
+\begin{proof}
+For a length-$n$ ensemble let $\bar\rho$ be its average and
+$V=n^{-1}\sum_r V_{\bar\rho_r}$ the average covariance of its
+one-use marginals. The energy constraint implies $\tr AV/2\le E$.
+For any channel, subadditivity, the maximum-entropy property of
+Gaussians and concavity of Gaussian entropy in covariance give
+\[
+      S(\Phi^{\otimes n}\bar\rho)\le n e_\Phi(V).
+\]
+Concavity follows by mixing centered Gaussians and maximizing at
+the resulting covariance. The average of the conditional marginal
+covariances is bounded by $V$, by the covariance decomposition
+over messages. For any finite subfamily use Theorem~\ref{t:parallel}
+with one entangled input slot, the message ensemble and one joint
+output per channel. We obtain a common $U\preceq V$ with
+\[
+      \frac1M\sum_x S(\Phi^{\otimes n}\rho_x)
+                                     \ge n e_\Phi(U)
+\]
+for every channel in that subfamily. One may cool all modes of
+$U$ to purity, which only lowers the right side. The pure Gaussian
+covariances below $V$ form a compact set. The finite intersection
+property gives one $U$ working for the whole family. The Holevo
+bound and Fano's inequality \cite{Holevo} now imply the converse.
+
+For achievability, the feasible set in \eqref{e:compound} is compact
+and the objective continuous. At $E=E_0$ the harmonic Hamiltonian
+has a unique Gaussian ground state by Williamson reduction, and
+the capacity is zero. For $E>E_0$ one can approach the maximum with
+strict energy slack. Indeed, mix both $U$ and $V$ at the covariance
+level with the ground covariance in the same small proportion.
+Cool the first resulting covariance to purity. Before cooling the
+objective converges uniformly in $\Phi$ to its original value, and
+cooling can only increase the differences.
+
+Use the centered pure Gaussian of covariance $U$ displaced according
+to a centered Gaussian of covariance $V-U$. The average state has
+covariance $V$ and is Gaussian. For every channel the Holevo
+information is $e_\Phi(V)-e_\Phi(U)$, since all conditional outputs
+are displacements of the same state. Approximate the displacement
+by a finite random vector, by truncation and quantization in mean
+square. The cost stays strictly below $E$ and the average input
+states converge in trace norm by continuity of displacements.
+Contraction gives uniform trace-norm convergence at the outputs,
+and compactness of $\mathscr T$ gives a uniform bound on their
+energies. Entropy continuity on the compact energy set makes the
+Holevo approximation uniform. Denote the resulting finite alphabet
+by $\mathcal X$ and its distribution by $p$.
+
+Fix a block length $l$ and condition $p^{\otimes l}$ on the event
+that the total energy cost of the letters is at most $lE$.
+The probability $b_l$ of the discarded event tends to zero by the
+law of large numbers. If $\chi_\Phi$ is the one-letter information
+and $\chi_\Phi^{\rm good}$ the conditioned information, the chain
+rule with the event indicator gives
+\[
+    l\chi_\Phi\le h_2(b_l)+(1-b_l)\chi_\Phi^{\rm good}
+                                  +b_l l\log|\mathcal X| .
+\]
+Here $h_2$ is binary entropy. Choose $l$ large. Every remaining word
+obeys the energy bound, and its alphabet of blocks permits a uniform
+loss per use as small as desired.
+
+For this fixed $l$ compress the output to the first $m$ total
+number levels and send the discarded mass to a single orthogonal
+flag. The resulting Holevo informations of the conditioned alphabet
+converge uniformly in the family as $m\to\infty$. Indeed the discarded
+mass is uniformly small by the block energy bound, normalized lower
+blocks converge in trace norm uniformly, and the entropy of the
+flagged states is the binary entropy of the mass plus the retained
+probability times the normalized lower-block entropy. The latter
+converges uniformly by energy continuity. Apply this argument to
+the average and every word in the finite alphabet.
+
+For fixed large $l,m$ the finite-dimensional compound
+classical-quantum coding theorem \cite[Theorem~1]{BBJN} provides
+a single code at any rate per block below the infimum of these
+Holevo informations. Its direct proof gives exponentially small
+uniform average error. To obtain maximal error, at $b$ blocks take
+a $b^{-2}$-net of the truncated channels in the maximum trace
+distance over letters. The net can be chosen within the family
+with polynomial size since the ambient dimension is fixed.
+The mean over messages of the sum of errors on the net is
+exponentially small. Retain the half of the messages with smallest
+such sum. Their errors vanish uniformly on the net and change by
+at most $O(1/b)$ on the entire family by the product telescoping
+bound. Composing the decoder with the fixed truncation gives
+a decoder for the original outputs. Concatenation preserves the
+cost for each codeword. Padding by fewer than $l$ uses of the
+unmodulated seed covers every block length. Taking the approximation
+losses to zero proves \eqref{e:compound}.
+\end{proof}
+
+\section{Relative entropy with a quantum memory}\label{s:memory}
+
+Give each input $A_i$ a memory $M_i$ of arbitrary dimension and retain
+all the memories at each output. We allow entanglement within a pair.
+Write
+\[
+  \gamma=\bigotimes_i\gamma_i,\quad
+  \gamma_i=\gamma_{A_iM_i},\quad
+  \mu_i=\gamma_{M_i},\quad \mu=\bigotimes_i\mu_i,\quad
+  \omega_j=(\Phi_j\otimes\Id_M)(\gamma).
+\]
+Centering refers to the quadrature means in the marginal on $A_i$.
+For a reference covariance $V$ put $P(V)=V-\mathrm iJ/2$,
+with $J=0$ on a classical output. This is the matrix with entries
+$\Tr R_a\sigma R_b$ for a centered quantum reference $\sigma$.
+Write $V_i$ and $W_j$ for the reference covariances at the input
+and output in this section. For a continuous measurement with
+memory, $D$ denotes the divergence of operator-valued densities,
+defined in Section~\ref{s:hybrid-dpi}.
+
+\begin{theorem}\label{t:memory}
+With the faithful references of Theorem~\ref{t:contraction},
+the inequality
+\begin{equation}\label{e:memory}
+  \sum_j c_jD(\omega_j\Vert\tau_j\otimes\mu)
+  \ \le\ \sum_i\lambda_iD(\gamma_i\Vert\sigma_i\otimes\mu_i)
+\end{equation}
+holds for all centered product inputs as above if and only if
+\begin{equation}\label{e:memory-test}
+  \sum_j c_j K_{ji}^T P(W_j)^{-1}K_{ji}
+       \ \preceq\ \lambda_i P(V_i)^{-1}\qquad\text{for every }i .
+\end{equation}
+For unrestricted means one must impose in addition \eqref{e:full}.
+In the single-input case \eqref{e:memory-test} suffices for
+unrestricted means. To force \eqref{e:memory-test} it suffices to
+test a single two-dimensional memory at a time, with the joint
+state a mixture of three product states and every system marginal
+fixed at its reference.
+\end{theorem}
+
+For one channel in a relaxing Gaussian Markov semigroup and its
+invariant reference, Liu, Wan and Wu
+\cite[Lemma~3.6 and Proposition~3.7]{LWW} obtain the sharp
+fixed-time coefficient and use a two-dimensional auxiliary system
+for necessity. Here the same perturbation tests the sum over all
+outputs. To prove sufficiency we compare the entropy dissipation of
+the entire family at each time.
+
+For instance, let a one-mode attenuator of transmissivity $\eta\in(0,1)$
+send a thermal reference of occupation $n>0$ to one of occupation
+$m>0$. With output weight one the optimal coefficients without and
+with a memory are, respectively,
+\[
+   \eta\frac{\log(1+1/m)}{\log(1+1/n)},\qquad
+   \eta\max\left\{\frac{n}{m},\frac{n+1}{m+1}\right\}.
+\]
+The first ratio is a weighted average of $(n+s)/(m+s)$ for
+$0\le s\le1$, with weight $(n+s)^{-1}$. Thus the increase is strict
+whenever $n\ne m$. For a vacuum environment, $m=\eta n$ and
+the second coefficient equals one.
+
+\subsection{Continuous outcomes with a retained system}
+\label{s:hybrid-dpi}
+
+A continuous outcome $x$ with a retained memory has a positive
+trace-class density $\rho(x)$ of total trace one. Indeed the trace
+measure is absolutely continuous by Section~\ref{s:notation}.
+One may restrict to the separable support of the memory marginal.
+In a countable basis take derivatives of the matrix entries.
+Almost everywhere all finite principal blocks are positive and
+the sum of the diagonal entries is the trace density by monotone
+convergence. These entries therefore define a trace-class operator.
+Its finite compressions converge in integrated trace norm by
+dominated convergence.
+
+For positive trace-class operators write $D_+(A\Vert B)$ for the
+homogeneous relative entropy, with the correction
+$\Tr B-\Tr A$ added to $\Tr A(\log A-\log B)$.
+Equivalently, for $a=\Tr A$ and $b=\Tr B$ positive it is
+$aD(A/a\Vert B/b)+a\log(a/b)+b-a$, with the usual limiting
+conventions at zero. It is nonnegative and lower semicontinuous.
+It is also jointly convex. Indeed the divergence of two direct sums
+is the sum of their divergences, and discarding the label decreases
+it by quantum data processing for the normalized states. Hence
+\[
+ D_{\rm h}(\rho\Vert\nu)=\int D_+(\rho(x)\Vert\nu(x))\,\dd x
+\]
+is lower semicontinuous in integrated trace norm by Fatou's lemma
+along pointwise convergent subsequences. Take increasing finite
+Borel partitions generating the classical coordinate algebra.
+Ignore null cells. Let $F_n$ integrate over their cells into a quantum direct sum and
+let $J_n$ distribute each block according to the conditional law
+of a fixed strictly positive Gaussian density $g$ in that cell.
+Then $J_nF_n\rho\to\rho$ in integrated trace norm by approximation
+of $\rho/g$ by simple functions from these partitions in $L^1(g)$. Homogeneity and Jensen's
+inequality bound $D(F_n\rho\Vert F_n\nu)$ by $D_{\rm h}(\rho\Vert\nu)$,
+and redistribution preserves the former divergence. Lower
+semicontinuity therefore gives equality in the limit. 
+
+Apply quantum data processing to $F_m\Phi J_n$ (ignoring off-diagonal blocks),
+let $n\to\infty$ by lower semicontinuity and then $m\to\infty$.
+Thus $D_{\rm h}(\Phi\rho\Vert\Phi\nu)\le D_{\rm h}(\rho\Vert\nu)$
+for any normal channel between these systems. Use the identity in
+place of partition and redistribution on a purely quantum side.
+We write $D$ for this divergence as well.
+
+\subsection{Two-dimensional perturbations}
+
+We first treat quantum outputs. In the doubled ladder coordinates of
+Section~\ref{s:four}, $P(V_i)$ and $P(W_j)$ become $D_i^+$ and
+$E_j^+$ by congruence. Thus \eqref{e:memory-test} reads
+\begin{equation}\label{e:memory-ladder}
+  \sum_j c_j C_{ji}^\dagger(E_j^\pm)^{-1} C_{ji}
+       \ \preceq\ \lambda_i(D_i^\pm)^{-1}.
+\end{equation}
+Conjugation followed by exchange of the two halves interchanges the
+signs.
+
+Fix one input, omit its index and hold the other inputs at their
+references. Denote the resulting Gaussian channels by $\Psi_j$.
+For a traceless matrix $X$ of finite number-basis support use
+the state
+\[
+    \begin{pmatrix}
+       (1-\epsilon)\sigma&tX\\
+       tX^\dagger&\epsilon\sigma
+    \end{pmatrix},
+    \qquad 0<\epsilon<1 .
+\]
+Both marginals are fixed. In fact, for $t=s\sqrt{\epsilon(1-\epsilon)}$
+and real $s$ sufficiently small this state is the uniform mixture,
+over the three cube roots $z$ of unity, of
+\[
+  \big(\sigma+s(zX+\overline z X^\dagger)\big)
+    \otimes |u_z\rangle\langle u_z|,\qquad
+  u_z=\sqrt{1-\epsilon}\,|0\rangle+z\sqrt\epsilon\,|1\rangle .
+\]
+The first factor is positive by finite support.
+If $p_l$ are the eigenvalues of
+$\sigma$, the coefficient of $t^2$ in its divergence from the product
+is
+\[
+     \sum_{l,k}\frac{|X_{lk}|^2}{\ell((1-\epsilon)p_l,\epsilon p_k)} .
+\]
+This follows by the divided difference of $\log$ on the finite block.
+At each output first compress to finitely many number vectors and
+send the discarded probability to a flag, keeping the memory.
+Data processing and the same expansion give the corresponding lower
+bound with $\Psi_j(X)$ and the eigenvalues of $\tau_j$ on the retained
+block. The flag contribution is nonnegative. Divide by
+$\log(1/\epsilon)$ and send $\epsilon$ to zero, then exhaust the
+output blocks. We obtain
+\begin{equation}\label{e:memory-tangent}
+  \sum_j c_j\|\tau_j^{-1/2}\Psi_j(X)\|_2^2
+                \ \le\ \lambda\|\sigma^{-1/2}X\|_2^2 .
+\end{equation}
+
+Put $v_a=\Tr r_a X$. The vectors $\sigma r_a^\dagger$ represent these
+coordinates in the inner product $\Tr X^\dagger\sigma^{-1}Y$ and
+have Gram matrix $D^+$. Thus the least squared norm at prescribed
+$v$ is $v^\dagger(D^+)^{-1}v$. It is realized by
+$X=\sum_a((D^+)^{-1}v)_a\sigma r_a^\dagger$.
+Its finite number cutoffs have trace zero and converge in this norm.
+The output coordinates for each cutoff are $C_j$ times the input
+coordinates, by the first-moment formula, extended linearly from
+finite-energy states. Bound each term on the left of
+\eqref{e:memory-tangent} below by its analogous least norm and pass
+to the limit to get \eqref{e:memory-ladder}.
+
+An explicit example shows how far the ordinary bound can fail
+even for separable states. Take pure loss with $\eta=1/(b+1)$,
+input occupation $n=1/(b-1)$, $\epsilon=1/(1+b^3)$ and
+$X=|1\rangle\langle0|$, where $b>4$. The channel sends $X$ to
+$\sqrt\eta X$ and the reference occupation to $1/(b^2-1)$.
+The ratios of the two diagonal entries joined by $X$ are $b^2$
+at the input and $b$ at the output. Hence, writing $p'_0$ for
+the output vacuum probability, the ratio of the quadratic
+coefficients is
+\[
+     \eta\frac{p_0\,\ell(b^2,1)}{p'_0\,\ell(b,1)}
+         =\frac{b}{2(b+1)}.
+\]
+This is $b/4$ times the ordinary optimum $2/(b+1)$.
+In contrast, for a single input and a classical memory the ordinary
+coefficient always suffices. Conditional on each label, apply the
+ordinary comparison with unrestricted means and then average the
+divergences. In the example the three memory vectors $u_z$ are
+nonorthogonal.
+
+\subsection{Dissipation with the memory held fixed}
+
+First take finite-dimensional memories, restricting each to the
+support of $\mu_i$. Start each factor at a state of finite number
+support, displace it to center it, and mix in a fraction $\delta>0$
+of $\sigma_i\otimes\mu_i$. Run the thermal
+Ornstein--Uhlenbeck evolutions of Section~\ref{s:dissipation} on
+the systems alone. By the Gaussian characteristic functions,
+each output with its memories follows its own thermal evolution,
+as in \eqref{e:simultaneous}. At every time the input and output
+states dominate $\delta\sigma_i\otimes\mu_i$ and
+$\delta^{\,k}\tau_j\otimes\mu$, respectively, where $k$ is the
+number of inputs.
+
+For any one of these trajectories write $\xi_t$ for its state and
+$\chi\otimes\nu$ for its stationary product. Use the defects $q$
+and their squared dual norm $Q$ of Section~\ref{s:dissipation}
+in the eigenbasis of the \emph{joint} state, with the ladder
+operators tensored by the identity. We have
+\begin{equation}\label{e:memory-diss}
+    -\frac{\mathrm d}{\mathrm dt}D(\xi_t\Vert\chi\otimes\nu)
+        =Q(\xi_t),\qquad
+    \lim_{t\to\infty} D(\xi_t\Vert\chi\otimes\nu)=0 .
+\end{equation}
+Indeed, the memory marginal is constant and the mean stays zero.
+The Gibbs energy derivative therefore cancels the covariance term
+in \eqref{e:entropy-pair}. In eigenvalues $p_l$ of the joint state,
+each annihilator $a$ contributes
+\begin{equation}\label{e:memory-sum}
+   \sum_{l,k}
+   \frac{((n+1)p_k-np_l)^2}{\ell(np_l,(n+1)p_k)}\,|a_{lk}|^2 .
+\end{equation}
+
+Here are details justifying the differentiation. Set $L=I+N$
+on the modes. Each memory matrix entry of the characteristic
+function is a finite sum of polynomials times Gaussians with
+positive definite real covariance, allowing linear phases. This
+class is preserved by products, Gaussian channels and the thermal
+evolution. Its time dependence is differentiable in Schwartz space
+and it converges there to the stationary characteristic function,
+as is seen by letting the gain $e^{-t/2}$ tend to zero.
+Inverse Weyl transformation amounts to a partial Fourier transform
+and a linear change of variables in the kernel. Hence the same
+assertions hold in trace norm with arbitrary powers of $L$ on
+both sides, by factoring out $L^{-b}$ with $2b$ larger than the
+number of modes and using the Hilbert--Schmidt kernel norm.
+The derivative is the thermal generator on these kernels.
+
+By the product lower bound, $0\le H_t=-\log\xi_t\le C L$.
+Its matrix elements on finite number vectors are continuous.
+Indeed, on each such vector the same lower bound controls
+the quadratic form of $\xi_t^{-1}$ uniformly, so the spectral
+tail of $-\log\xi_t$ at zero is uniformly integrable.
+It follows by finite-rank approximation that
+$\Tr Y H_t$ varies continuously for fixed $Y$ with
+$L^{1/2}YL^{1/2}$ trace class. The two entropy tangent bounds
+with $H_t$ and $H_{t+h}$ now yield
+$\frac{\mathrm d}{\mathrm dt}S(\xi_t)=\Tr\dot\xi_t H_t$.
+The sums in \eqref{e:entropy-pair} converge absolutely since
+$H_t\le CL$ and all number moments are finite. Convergence of
+entropy and energy at infinity gives the limit in \eqref{e:memory-diss}.
+
+\subsection{The two endpoint comparisons}
+
+At a fixed time let $T_{ji}$ act on the entire pair $A_iM_i$,
+inserting the current states of all other pairs and retaining all
+memories. The defect identity \eqref{e:transfer} holds on joint
+tests. Its proof applies to a Weyl operator tensored with any
+memory matrix, since the memory operators commute with every
+ladder operator. Normality then gives the identity on bounded tests.
+
+For centered vectors of output tests define
+\[
+    (\mathcal L Z)_i
+       =\sum_j\sqrt{c_j/\lambda_i}\,
+                C_{ji}^\dagger T_{ji}^* Z_j .
+\]
+Write $p_l$ for the eigenvalues of the state at the relevant port
+and $d_a^\pm$ for the diagonal entries of its $D_i^\pm$ or
+$E_j^\pm$. The map $\mathcal L$ contracts the sums of squared
+norms with either of the two entry weights
+\[
+             d_a^+p_l,\qquad d_a^-p_k
+                  \qquad\text{on }(Z_a)_{lk}.
+\]
+In fact, for each $i$ the row of matrices
+$\big(\sqrt{c_j/\lambda_i}(D_i^\pm)^{1/2}
+C_{ji}^\dagger(E_j^\pm)^{-1/2}\big)_j$
+is contractive by \eqref{e:memory-ladder}. Apply this row bound
+in the left or right state norm and sum over $i$. For each fixed
+$j,a$, \eqref{e:bessel} bounds the sum of the resulting squared
+norms of $T_{ji}^* Z_{ja}$ by the corresponding norm squared of
+$Z_{ja}$, since the pairs are independent.
+
+These two bounds suffice for the logarithmic mean of the weights.
+For $a,b,u>0$ one has
+\begin{align*}
+   (a^{-1}+u b^{-1})^{-1}|z|^2
+      &=\inf_{x+y=z}\{a|x|^2+(b/u)|y|^2\},\\
+   \ell(a,b)&=\int_0^1\frac{\sin(\pi s)}{\pi}
+       \int_0^\infty u^{s-1}(a^{-1}+u b^{-1})^{-1}
+                          \,\mathrm du\,\mathrm ds .
+\end{align*}
+The inner integral with its prefactor is $a^{1-s}b^s$.
+For each component the ratio of the two diagonal weights is
+$d_a^+/d_a^-$, constant along the diagonal. The minimizing split
+therefore preserves centering. Apply the endpoint bounds to the
+two parts and integrate. One may start with finite eigenblocks
+of tests centered by subtracting a scalar. The minimizing split
+preserves this class. Bounded tests follow by approximation in
+both state norms, which together control the logarithmic mean.
+
+The resulting norm has weights $\ell(d_a^+p_l,d_a^-p_k)$.
+By \eqref{e:transfer} the transpose takes the weighted input
+defects $(\sqrt{\lambda_i}q_i)_i$ to the weighted output defects
+$(\sqrt{c_j}q'_j)_j$. Centering leaves their dual norms unchanged,
+since they vanish on scalars and the diagonal weights in each
+component are proportional to $p_l$. Both signs together give
+twice $Q$. We conclude that
+\[
+      \sum_j c_j Q(\omega_j(t))\le\sum_i\lambda_i Q(\gamma_i(t)).
+\]
+Integrate \eqref{e:memory-diss} to prove \eqref{e:memory}.
+
+\subsection{Removing the approximations}
+
+Discarding the memory and applying Section~\ref{s:notation} shows
+that finite divergence on the right forces finite input energy.
+For finite memories, normalized number
+cutoffs converge in state, means and energy. Recenter by displacements
+tending to zero and remove the thermal mixtures. The right side
+converges by entropy continuity on energy balls, applied also with
+the finite memory, and the left side is lower semicontinuous.
+For arbitrary memories compress each to finite rank with a discard
+flag. In a common enlarged space the compressed states converge in
+trace norm. The right side can only decrease by data processing,
+and lower semicontinuity gives the result.
+
+Encode a classical output $Y$ by displacing the positions
+of vacuum modes by $tY$, $t>0$. For the ordered positions and
+momenta its reference matrix and gain are
+\[
+   \begin{pmatrix}t^2W_j+I/2&-\mathrm i I/2\\
+                   \mathrm i I/2&I/2\end{pmatrix},
+   \qquad \binom{tK_{ji}}{0}.
+\]
+The position Schur complement is $t^2W_j$. Thus
+\eqref{e:memory-test} is unchanged. Encoding is a channel, giving
+necessity from the quantum case. For sufficiency measure position
+after encoding and divide by $t$. The resulting law with its memory
+is the original one convolved with noise of covariance $I/(2t^2)$.
+For finite memories the matrix entries are integrable densities
+by faithfulness of the input reference and absolute continuity
+of the reference law. Thus they converge in $L^1$ as $t\to\infty$.
+Apply data processing and lower semicontinuity, then approximate
+arbitrary memories as above.
+
+Displacing each centered input leaves its memory unchanged.
+The divergence increments on the two sides are exactly the
+quadratic forms of the means in \eqref{e:full}, since the mutual
+information with the memory is invariant under displacement.
+This proves sufficiency for unrestricted means, and displacements
+of the references give necessity. To see why one input needs
+no further condition, stack the matrices $\sqrt{c_j}K_j$ into a
+column $K$. Then \eqref{e:memory-test} is equivalent to
+$K P(V) K^T\preceq\lambda\bigoplus_j P(W_j)$.
+Interpolating linearly with its complex conjugate gives the same
+comparison with $P_s(V)=V-\mathrm i(1-2s)J/2$ for $0\le s\le1$.
+Return to the inverse form and integrate over $s$. In Williamson
+coordinates $\int_0^1P_s(V)^{-1}\,\mathrm ds=\beta_V$ by the
+scalar formula $\int_0^1(n+s)^{-1}\,\mathrm ds=\log(1+1/n)$.
+The identity is covariant under symplectic changes of coordinates
+and gives $W^{-1}$ on classical outputs. This yields \eqref{e:full}.
+
+\subsection{A separable Gaussian test with one memory mode}
+
+The sharp criterion is already visible in arbitrarily weak Gaussian
+correlations. This provides a second way of recovering the matrix,
+with a nearly vacant oscillator in place of the two-level system.
+
+\begin{corollary}\label{t:memory-gaussian}
+For any $\epsilon>0$, it suffices in the centered assertion of
+Theorem~\ref{t:memory} to test a single memory mode at a time, with
+all system marginals fixed at their references. The joint state of
+the selected system and its memory may be restricted to separable
+Gaussian states with thermal memory of occupation below $\epsilon$.
+\end{corollary}
+
+\begin{proof}
+As before, encoding reduces necessity to quantum outputs.
+Let $P_s(V)=V-\mathrm i(1-2s)J/2$. For a covariance on $d$ modes,
+\[
+   s(V)=d+\tfrac12\int_0^1\log\det P_u(V)\,\mathrm du .
+\]
+Indeed, a Williamson block contributes
+$(n+u)(n+1-u)$ to the determinant and
+$\int_0^1\log(n+u)\,\mathrm du=g(n)-1$.
+
+Fix one input of covariance $V$ and a memory of covariance
+$W=(m+1/2)I_2$ with $0<m<\epsilon$. Use the centered Gaussian with
+covariance
+\[
+   \begin{pmatrix}V&tZ\\tZ^T&W\end{pmatrix},
+\]
+where $Z$ is any real matrix with two columns. This state is separable
+for small $t$. Subtract a small $\delta I$ from both diagonal blocks
+while retaining physical covariances, then displace the resulting
+product with classical Gaussian covariance having diagonal blocks
+$\delta I$ and cross block $tZ$.
+
+The divergence from the product of the marginals is mutual information.
+By the determinant formula and a Schur complement, its coefficient
+of $t^2$ is
+\[
+   \tfrac12\int_0^1\tr\!\left(P_u(W)^{-1}
+                    Z^T P_u(V)^{-1}Z\right)\,\mathrm du
+        =\int_0^1\frac{v^\dagger P_u(V)^{-1}v}{m+u}\,\mathrm du ,
+   \qquad v=Z(1,-\mathrm i)^T/\sqrt2 .
+\]
+The two conjugate eigenvectors of $P_u(W)$ give equal integrals
+under $u\mapsto1-u$. All expansions are uniform in $u$ at fixed
+$m>0$ by faithfulness. Divide by $\log(1/m)$ and let $m\downarrow0$.
+The limit is $v^\dagger P(V)^{-1}v$ by continuity. At output $j$
+the same argument replaces $V$ by $W_j$ and $v$ by $K_{ji}v$.
+Since $v$ is arbitrary, \eqref{e:memory-test} follows.
+\end{proof}
+
+\subsection{Conditionally independent inputs with a common memory}
+
+Let $A=A_1\cdots A_k$ and let $M$ now be a single memory.
+For finite-energy inputs define $S(B|M)=S(B)-I(B:M)$ for any
+subcollection $B$ of the inputs, where $I(B:M)$ is the divergence
+from the product of the marginals. This is finite since
+$I(B:M)\le 2S(B)$. We say that the inputs are conditionally
+independent given $M$ if
+\begin{equation}\label{e:memory-markov}
+             S(A|M)=\sum_i S(A_i|M).
+\end{equation}
+
+\begin{corollary}\label{t:memory-markov}
+For all states $\rho_{AM}$ satisfying \eqref{e:memory-markov},
+\[
+  \sum_j c_j D\big((\Phi_j\otimes\Id_M)\rho_{AM}
+                   \Vert\tau_j\otimes\rho_M\big)
+  \ \le\ \sum_i\lambda_i D(\rho_{A_iM}\Vert\sigma_i\otimes\rho_M)
+\]
+holds exactly under \eqref{e:memory-test} and \eqref{e:full}.
+Both conditions remain necessary even when every $A_i$ is centered.
+\end{corollary}
+
+\begin{proof}
+The independent pairs above satisfy \eqref{e:memory-markov}.
+For \eqref{e:full}, let $M$ record an equiprobable sign. In each
+branch displace the reference factors by arbitrary vectors times
+that common sign. Every input is centered after averaging, and the
+divergences are the averages of the two displacement costs.
+
+For sufficiency we give the decomposition argument also for
+infinite-dimensional $M$. Split $A$ into $B=A_1$ and $C=A_2\cdots A_k$.
+By strong subadditivity, \eqref{e:memory-markov} forces
+$I(B:C|M)=0$ and the corresponding equality for $C$.
+As in the finite-dimensional structure theorem
+\cite[Theorem~6]{HJPW}, we claim that on the support of $\rho_M$
+\begin{equation}\label{e:memory-split}
+ M=\bigoplus_x L_x\otimes R_x,\qquad
+ \rho_{BMC}=\bigoplus_x p_x\,\rho^x_{B L_x}\otimes\rho^x_{R_x C}.
+\end{equation}
+
+Indeed, by \cite[Proposition~13]{Shirokov} there is a recovery
+channel $\mathcal R:M\to MC$ taking $\rho_{BM}$ to $\rho_{BMC}$
+with the identity on $B$. Restrict to the separable support of the
+faithful memory marginal, which is preserved after discarding $C$.
+Set $\Psi=\Tr_C\circ\mathcal R$. The fixed observables of $\Psi^*$
+form a von Neumann algebra $\mathcal A$. For each fixed $X$,
+the Schwarz inequality for $X$ and $X^\dagger$ is an equality
+by invariance and faithfulness of $\rho_M$. Thus these elements
+are in the multiplicative domain. A pointwise ultraweak cluster
+point $E$ of the Ces\`aro averages of the powers of $\Psi^*$ is
+a conditional expectation onto $\mathcal A$. It preserves $\rho_M$,
+so it is normal by monotone convergence and faithfulness.
+
+For clarity, $\mathcal A$ is atomic. Given a nonzero projection
+$p\in\mathcal A$, choose a unit vector $u$ in its range and put
+$q=|u\rangle\langle u|$. Some spectral projection
+$e=1_{[\delta,\infty)}(E(q))\le p$ is nonzero for $\delta>0$.
+Every nonzero subprojection $f\le e$ in $\mathcal A$ satisfies
+\[
+    \delta f\le f E(q)f=E(fqf)\le\|fu\|^2 f.
+\]
+At most $1/\delta$ such subprojections can be mutually orthogonal,
+so $p$ dominates a minimal projection. The atomic decomposition
+therefore gives
+$\mathcal A=\bigoplus_x\mathcal B(L_x)\otimes I_{R_x}$
+on a countable sum of tensor products.
+By bimodularity, $E$ kills off-diagonal blocks and takes a fixed
+normal state on $R_x$ in each diagonal block. Since every slice of
+$\rho_{BM}$ on $B$ is invariant under $\Psi$ and hence under the
+preadjoint of $E$, $\rho_{BM}$ has the form
+$\bigoplus_x p_x\rho^x_{B L_x}\otimes\nu^x_{R_x}$.
+Finally, $\mathcal R^*(X\otimes I_C)=X$ for $X\in\mathcal A$.
+These observables again lie in the multiplicative domain, so
+recovery acts in each block by the identity on $L_x$ and a channel
+from $R_x$ to $R_x C$. This proves \eqref{e:memory-split}.
+
+Conditional entropies for the systems in $C$ are averages of their
+branch values given $R_x$. This follows by expanding mutual
+information over the orthogonal blocks, even if the entropy of
+the label is infinite. Thus the nonnegative deficit for $C$
+vanishes in every positive-weight branch. Iteration gives
+conditionally on a countable label a product of pairs as in
+Theorem~\ref{t:memory}. Apply it within each branch with unrestricted
+means. The divergences in the assertion are the corresponding
+averages, since the same label probabilities occur in both arguments
+and unused memory factors cancel.
+\end{proof}
+
+\section{Joint classical and quantum inputs and outputs}\label{s:hybrid}
+
+An operation may record a real measurement and retain a quantum
+system in the same experiment. Conversely, a classical vector may
+control the displacement of a quantum input that is correlated with
+it. We show that the same replacement principle covers both cases.
+
+A hybrid system consists of a real vector $X\in\R^d$ and $m$ modes
+$A$. Either $d$ or $m$ may vanish. We omit trivial slots with
+$d=m=0$. Use a density
+$\rho(x)=p(x)\rho_{A|x}$, integrable in trace norm, and put
+\[
+      S_{\rm h}(\rho)=h(p)+\int p(x)S(\rho_{A|x})\,\dd x,
+                \qquad J_{\rm h}=0_d\oplus J_A .
+\]
+Use finite second moments and finite $h(p)$ on inputs. A hybrid
+Gaussian channel acts on the joint characteristic function as in
+\eqref{e:characteristic} with the corresponding commutator matrices,
+allowing translations. We consider normal channels on these systems
+and use effective coordinates for the classical part. For the general
+framework see \cite{DW}. We use the divergence and data processing
+argument of Section~\ref{s:hybrid-dpi}. All indicated outputs have
+finite entropy.
+Indeed the input has finite divergence to a nondegenerate Gaussian
+law times a faithful thermal state. Data processing to the classical
+part of the output gives finite differential entropy by comparison to
+a nondegenerate Gaussian law, and the average conditional quantum
+entropy is bounded by the thermal energy bound.
+
+\begin{theorem}\label{t:hybrid}
+Theorems~\ref{t:universal} and~\ref{t:equivariance} hold for hybrid
+systems with $S_{\rm h}$ and all hybrid Gaussian channels.
+Equivariance holds for invertible Gaussian changes of variables
+preserving the commutator. Measurability is for the integrated trace
+norm. The simultaneous comparisons include the purely classical and
+purely quantum systems in the same assignment.
+\end{theorem}
+
+For example, to every classical random vector $X$ of the indicated
+class one can assign a positive matrix $U_X\preceq\Cov(X)$ with
+$\det(2\pi e U_X)=e^{2h(X)}$. For arbitrary independent $X_i$,
+every surjective block row $(B_1\ \cdots\ B_k)$ satisfies
+\[
+ h\left(\sum_i B_i X_i\right)
+      \ge \tfrac12\log\det\left(2\pi e\sum_i B_i U_{X_i} B_i^T\right).
+\]
+The choice of $U_X$ commutes with invertible affine changes of
+variable and takes independent products to direct sums.
+
+\subsection{The entropy cost of encoding real coordinates}
+
+For a hybrid Gaussian covariance $V$ we have
+\begin{equation}\label{e:hybrid-logdet}
+ s_{\rm h}(V)=\tfrac d2\log(2\pi e)+m+
+       \tfrac12\int_0^1\log\det\big(V+\mathrm i(u-1/2)J_{\rm h}\big)
+                                                       \,\dd u .
+\end{equation}
+Indeed the classical covariance block is positive definite. Its
+Schur complement is the quantum covariance conditional on $X$.
+Use the Gaussian entropy integral in the proof of
+Corollary~\ref{t:memory-gaussian} on that block. Conversely any
+$V>0$ with $V+\mathrm iJ_{\rm h}/2\succeq0$ gives this Gaussian
+by a classical normal law and conditional displacements. For any
+such pair of covariance and commutator matrices, the matrix inside
+the integral is between $2\min(u,1-u)V$ and $2V$ in the Hermitian
+order, by interpolation with the two endpoints. In particular
+the integral is continuous when both matrices vary with a positive
+definite limiting covariance. It increases strictly under any
+nonzero positive covariance increment.
+
+Encode $X$ by displacing the positions of $d$ vacuum modes by $tX$,
+retaining $A$. Denote this channel by $\mathcal E_t$.
+The decoding $\mathcal D_t$ measures the positions and divides by
+$t$, so $\mathcal D_t\mathcal E_t$ adds independent classical
+Gaussian noise $I/(2t^2)$. In this section the calligraphic letters
+refer to these two channels. We claim
+\begin{equation}\label{e:offset}
+     S(\mathcal E_t\rho)=d\log t+b_d+S_{\rm h}(\rho)+o(1),
+                  \qquad b_d=\tfrac d2\log\frac{e}{4\pi}.
+\end{equation}
+For Gaussians, scale the new positions by $1/t$ in the determinant
+integral. This subtracts $d\log t$ from the entropy formula.
+In the order of rescaled positions, old modes and new momenta
+the covariance tends to $V\oplus I_d/2$ and the commutator to
+$J_{\rm h}\oplus0_d$. Thus the constant is
+$d-\tfrac d2\log2-\tfrac d2\log(2\pi e)=b_d$.
+The argument also works along convergent Gaussian covariances
+of positive definite limit.
+
+For a general input choose a reference $\nu=g_X\otimes\tau$, where
+$g_X$ is Gaussian matching the classical mean and covariance and
+$\tau$ is faithful thermal. The encoded divergence tends to
+$D(\rho\Vert\nu)$ by data processing before and after encoding,
+since classical convolution approximates the identity in integrated
+trace norm. The exact identity
+\[
+     S(\mathcal E_t\rho)
+       = S(\mathcal E_t g_X)+\Tr\rho_A(-\log\tau)
+                           -D(\mathcal E_t\rho\Vert\mathcal E_t\nu)
+\]
+uses the encoding of the classical coordinates only in its first
+term. It holds because the classical moments match and the encoded
+reference logarithm is quadratic. This proves \eqref{e:offset}.
+If the input varies with $t$ and converges in integrated trace norm
+and first and second moments, the same proof with matching references
+gives the upper limit bound in \eqref{e:offset} by lower
+semicontinuity after decoding.
+
+\subsection{A finite comparison and its limit}
+
+\begin{proof}[Proof of Theorem~\ref{t:hybrid}]
+We first prove Lemma~\ref{lem:family} for hybrid inputs, for any
+finite-support ensemble of tuples. This is all that is needed for
+the selection argument. Encode all input slots by $\mathcal E_t$.
+Apply the quantum lemma to the channels
+\[
+   \mathcal E_t^{\rm out}\circ\Phi_j\circ
+                     \bigotimes_i\mathcal D_t^{(i)} ,
+\]
+including the corresponding tests for the identity on each hybrid
+slot. These are Gaussian channels on quantum systems by the
+characteristic function formula. The resulting quantum Gaussian
+competitors can be taken centered. Let $B_t$ be their covariance on
+one slot, rescaled on its new positions by $1/t$ as above. If $W$
+is the mean of the original conditional covariances on this slot,
+then
+\[
+         B_t\preceq
+           \big(W+\diag(I_d/(2t^2),0_{2m})\big)\oplus I_d/2 .
+\]
+The rescaled matrices have a convergent subsequence simultaneously
+on all slots. Their limits are positive definite. Indeed the quantum
+entropy of each competitor minus $d\log t$ tends by
+\eqref{e:offset} to $\bbE S_{\rm h}(\rho_i)+b_d$, whereas
+\eqref{e:logdet} bounds it above by
+$\tfrac12\log\det B_t+O(1)$.
+
+Write $B$ for the limit and $U$ for its restriction to the
+rescaled positions and original modes. The decoded competitors are
+Gaussian with covariances tending to $U\preceq W$.
+Using \eqref{e:hybrid-logdet} with rescaled commutators gives
+\begin{align*}
+   \bbE S_{\rm h}(\rho_i)+b_d
+       &=s_{\rm h}(B)-d\log(2\pi)\\
+       &\le s_{\rm h}(U)+\tfrac d2\log(\pi e)-d\log(2\pi)
+        =s_{\rm h}(U)+b_d .
+\end{align*}
+Here both added coordinate lists are classical in $B$. The
+inequality is subadditivity for the extra momenta, of covariance
+at most $I_d/2$, or follows by the block determinant bound in
+\eqref{e:hybrid-logdet}.
+
+At each test the decoded original inputs converge in integrated
+trace norm and moments to their original values, so the same holds
+after the fixed channel. Subtract the encoding constant for this
+output from the comparison and use \eqref{e:offset}, with its upper
+limit version on the original side and the Gaussian limit on the
+other. This gives all the required entropy inequalities. The identity
+tests force $s_{\rm h}(U)\le\bbE S_{\rm h}(\rho_i)$, hence equality.
+Permutation invariance is preserved in the limit.
+
+For the compactness argument in Section~\ref{s:universal-proof},
+the matrices $U\preceq W$ of prescribed finite hybrid entropy are
+bounded away from singularity by \eqref{e:hybrid-logdet}. This gives
+the simultaneous assignment. For the refinement in
+Section~\ref{s:equivariance} use the topology recording also the
+input entropy. Its Borel sets still coincide with those of the
+integrated trace norm, by the reference divergence formula.
+Hybrid output entropy is upper semicontinuous under convergence
+of states and moments by the same formula with a fixed
+Gaussian-times-thermal reference. Thus closure preserves
+compatibility. The product argument uses equality in subadditivity,
+equivalently zero divergence from the product. The midpoint argument
+uses only finite ensembles and strict concavity of Gaussian entropy,
+which follows from \eqref{e:hybrid-logdet}.
+
+Finally an invertible affine transformation preserving the
+commutator acts on the classical coordinates by an invertible affine
+map, say with linear part $A$, and on the quantum variables by a
+symplectic map and a displacement depending affinely on the classical
+coordinates. This follows by writing the transformation in blocks
+in the commutator identity. The entropy shifts by $\log|\det A|$
+on both sides. Thus the compatible-set argument and the unique
+trace minimization apply unchanged. Hybrid Gaussians depend
+continuously in integrated trace norm on their means and
+nonsingular covariances, by conditioning on the classical part,
+pointwise quantum continuity and $L^1$ convergence of the classical
+densities. This completes the Borel selection.
+\end{proof}
+
+\Needspace{9\baselineskip}
+\section*{Acknowledgment}
+
+I asked that the search for a new problem give priority to precise
+questions raised in research lectures. I also encouraged the transfer
+of methods between problems and the pursuit of results covering full
+parameter ranges. Here this led from the fixed-entropy question for
+position and momentum to the unbalanced problem on symplectic
+marginals and then to simultaneous replacement for arbitrary Gaussian
+operations. Astra, an AI assistant from OpenAI, located the formulation
+in Walter's lecture, developed the proofs and applications, checked
+the mathematical arguments in separate passes and drafted this
+manuscript. The proofs are mathematical arguments without formal
+verification.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{6bp}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{AJN}
+V. Anantharam, V. Jog and C. Nair, Unifying the Brascamp--Lieb
+inequality and the entropy power inequality,
+\href{https://arxiv.org/abs/1901.06619v2}{arXiv:1901.06619v2} (2021).
+
+\bibitem{BST}
+M. Berta, D. Sutter and M. Walter, Quantum Brascamp--Lieb dualities,
+\href{https://arxiv.org/abs/1909.02383v3}{\emph{Comm. Math. Phys.}
+\textbf{401} (2023), 1807--1830}.
+
+\bibitem{BBJN}
+I. Bjelakovi\'c, H. Boche, G. Jan{\ss}en and J. N\"otzel,
+Arbitrarily varying and compound classical-\allowbreak quantum channels and a
+note on quantum zero-error capacities,
+preprint \href{https://arxiv.org/abs/1209.6325v2}{arXiv:1209.6325v2} (2012).
+
+\bibitem{CNR}
+A. Cacioppo, J. N\"otzel and M. Rosati,
+Compound channel capacities under energy constraints and application,
+\href{https://arxiv.org/abs/2105.04274}{arXiv:2105.04274} (2021).
+
+\bibitem{Caruso}
+F. Caruso, J. Eisert, V. Giovannetti and A. S. Holevo,
+Multi-mode bosonic Gaussian channels,
+\href{https://arxiv.org/abs/0804.0511}{\emph{New J. Phys.}
+\textbf{10} (2008), 083030}.
+
+\bibitem{DPT}
+G. De Palma and D. Trevisan, The generalized strong subadditivity
+of the von Neumann entropy for bosonic quantum systems,
+\href{https://arxiv.org/abs/2105.05627v2}{\emph{J. Math. Phys.}
+\textbf{65} (2024), 062201}.
+
+\bibitem{DW}
+L. Dammeier and R. F. Werner, Quantum-classical hybrid systems and
+their quasifree transformations,
+\href{https://arxiv.org/abs/2208.05020v3}{arXiv:2208.05020v3} (2023).
+
+\bibitem{GA}
+Y. Gao and G. Adesso, Entanglement cost and classical capacity
+of multimode Gaussian states and channels,
+\href{https://arxiv.org/abs/2611.22915}{arXiv:2611.22915} (2026).
+
+\bibitem{GA2}
+Y. Gao and G. Adesso, Gaussian is all you need: R\'enyi optimizers
+and optical channel simulation,
+\href{https://arxiv.org/abs/2611.33955}{arXiv:2611.33955} (2026).
+
+\bibitem{HJPW}
+P. Hayden, R. Jozsa, D. Petz and A. Winter, Structure of states
+which satisfy strong subadditivity of quantum entropy with equality,
+\href{https://arxiv.org/abs/quant-ph/0304007}{\emph{Comm. Math. Phys.}
+\textbf{246} (2004), 359--374}.
+
+\bibitem{Holevo}
+A. S. Holevo, \emph{Quantum
+Systems, Channels, Information: A Mathematical Introduction},
+De Gruyter, Berlin, 2019.
+
+\bibitem{Li}
+Y. Li, The sharp quantum Young inequality for bosonic convolution,
+\href{https://arxiv.org/abs/2612.28990}{arXiv:2612.28990} (2026).
+
+\bibitem{LWW}
+Z. Liu, J. Wan and J. Wu, Entropy contraction and hypercontractivity
+for Gaussian quantum Markov semigroups,
+\href{https://arxiv.org/abs/2610.06201}{arXiv:2610.06201} (2026).
+
+\bibitem{Position}
+Z. Nie, The sharp position and momentum uncertainty relation at
+fixed entropy, \href{https://github.com/GhoulRabbit/position-momentum-entropy-curve/tree/v1.0}{preprint,
+version 1.0} (2026).
+
+\bibitem{OpenAI}
+OpenAI, The entropy photon-number inequality,
+\href{https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/preprints/The-entropy-photon-number-inequality-September-24-2026/paper.pdf}{OpenAI Math Release preprint},
+24 September 2026.
+
+\bibitem{Serafini}
+A. Serafini, \emph{Quantum Continuous Variables: A Primer of
+Theoretical Methods}, CRC Press, Boca Raton, 2017.
+
+\bibitem{Shirokov}
+M. E. Shirokov, Measures of quantum correlations in infinite-dimensional
+systems, \href{https://arxiv.org/abs/1506.06377v2}{\emph{Sb. Math.}
+\textbf{207} (2016), 724--768}.
+
+\bibitem{Shunia}
+J. M. Shunia, The entropy photon-number inequality without an energy
+assumption, \href{https://hexagonmath.org/2611.00882v1}{Hexagon
+2611.00882v1} (2026).
+
+\bibitem{Walter}
+M. Walter, Quantum Brascamp--Lieb inequalities,
+\href{https://michaelwalter.info/talks/brascamp_lieb_icmp.pdf\#page=19}{ICMP 2021, slide~11}.
+
+\end{thebibliography}
+\end{document}
