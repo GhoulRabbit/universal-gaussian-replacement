@@ -6,7 +6,7 @@ authors:
   - family-names: Nie
     given-names: Zirun
     affiliation: "Qiuzhen College, Tsinghua University"
-version: "1.0"
+version: "1.1"
 date-released: "2026-12-27"
 repository-code: "https://github.com/GhoulRabbit/universal-gaussian-replacement"
 url: "https://ghoulrabbit.github.io/universal-gaussian-replacement/"
@@ -18,5 +18,5 @@ preferred-citation:
       given-names: Zirun
   year: 2026
   month: 12
-  version: "1.0"
-  url: "https://github.com/GhoulRabbit/universal-gaussian-replacement/tree/v1.0"
+  version: "1.1"
+  url: "https://github.com/GhoulRabbit/universal-gaussian-replacement/tree/v1.1"
